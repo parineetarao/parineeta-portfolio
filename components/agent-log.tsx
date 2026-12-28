@@ -19,7 +19,7 @@ const CALLS = [
   { call: 'read_resume("resume.pdf")', result: `${timeline[0].title}, ${timeline[0].place}` },
   { call: 'load_projects("portfolio.json")', result: `${projects.length} projects found` },
   { call: "check_status(projects)", result: statusCounts },
-  { call: 'pick_top(3, for="AI roles")', result: featured.map((p) => p.name).join(", ") },
+  { call: `pick_top(${featured.length}, for="AI roles")`, result: featured.map((p) => p.name).join(", ") },
 ];
 
 const COMMAND = `agent run --task "${task}"`;

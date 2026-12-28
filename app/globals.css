@@ -207,7 +207,7 @@ section[tabindex="-1"]:focus {
   }
 }
 
-/* Projects behind "See all". Shown when the button that reveals them cannot work. */
+/* Projects behind "View more". Shown when the button that reveals them cannot work. */
 html[data-motion]:not([data-noapp]) [data-collapsed] {
   display: none;
 }
@@ -229,10 +229,7 @@ html[data-motion]:not([data-noapp]) [data-collapsed] {
   }
 }
 
-/* Portrait: teal duotone. The canvas on top assembles it, then uncovers it. */
-.portrait-img {
-  filter: url("#teal-duotone");
-}
+/* Portrait: the canvas on top assembles it, then uncovers it. */
 [data-motion="on"] [data-phase="hidden"] .portrait-img {
   opacity: 0;
 }
@@ -267,14 +264,6 @@ html[data-motion]:not([data-noapp]) [data-collapsed] {
 
 [data-motion="on"] .untyped {
   opacity: 0;
-}
-[data-motion="off"] [data-draw] {
-  stroke-dasharray: none !important;
-}
-@media (scripting: none) {
-  [data-draw] {
-    stroke-dasharray: none !important;
-  }
 }
 @media print {
   [data-beat],

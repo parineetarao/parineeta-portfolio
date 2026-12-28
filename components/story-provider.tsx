@@ -12,7 +12,6 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { flushSync } from "react-dom";
 import { CHAPTERS, chapterIndex, RESUME_URL } from "@/lib/site";
 
 /*
@@ -51,10 +50,9 @@ type Story = {
   nextChapter: () => void;
   skip: () => void;
   replay: () => void;
-  /** "See all" on the project list. */
+  /** "View more" on the project list. */
   showAll: boolean;
   setShowAll: (show: boolean) => void;
-  showCard: (id: string) => void;
   askOpen: boolean;
   setAskOpen: (open: boolean) => void;
   toast: Toast | null;
@@ -121,7 +119,7 @@ function createDirector() {
     const atEnd = scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
 
     for (const scene of ordered) {
-      if (!scene.el.offsetParent) continue; // behind "See all"
+      if (!scene.el.offsetParent) continue; // behind "View more"
       const { top, bottom } = scene.el.getBoundingClientRect();
       const past = bottom < TOP_EDGE && (flight === null || scene.chapter < flight);
       if (scene.status !== "pending") {
@@ -323,17 +321,9 @@ export function StoryProvider({ children }: { children: ReactNode }) {
       },
       showAll,
       setShowAll: (show) => {
-        // Cards behind "See all" always get their entrance, even after a skip.
+        // Cards behind "View more" always get their entrance, even after a skip.
         if (show && readMotion()) director.reset((scene) => !scene.el.offsetParent);
         setShowAll(show);
-      },
-      showCard: (id) => {
-        // flushSync: the card must be laid out before it can be scrolled to.
-        flushSync(() => setShowAll(true));
-        director.finish((scene) => scene.chapter <= chapterIndex("work"));
-        const card = document.getElementById(id);
-        card?.focus({ preventScroll: true });
-        card?.scrollIntoView({ behavior: readMotion() ? "smooth" : "instant", block: "start" });
       },
       askOpen,
       setAskOpen,

@@ -32,52 +32,6 @@
       ]
     },
     {
-      "id": "agentprobe",
-      "name": "AgentProbe",
-      "status": "in_service",
-      "featured": true,
-      "stack": [
-        "LangGraph",
-        "LangChain",
-        "FastAPI",
-        "SQLite",
-        "Langfuse"
-      ],
-      "problem": "Support agents can be talked into unsafe behaviour by adversarial messages.",
-      "approach": {
-        "human": "Attacks brokerage and e-commerce support agents on purpose, then checks whether they still help genuine customers.",
-        "engineer": "Automated adversarial red-team harness for brokerage and e-commerce support agents, scoring attack success rate (ASR) and benign task success."
-      },
-      "result": "Attack success rate dropped from 22.7% to 0% (brokerage) and from 30.0% to 0% (e-commerce).",
-      "eval": "Benign task success stayed at 100%.",
-      "limits": "Reflects tested attack scenarios and domains. Unseen jailbreaks require continuous testing.",
-      "links": [
-        {
-          "label": "Live",
-          "url": "https://agentprobe-eight.vercel.app/"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/parineetarao/agentprobe"
-        }
-      ],
-      "metrics": {
-        "attackSuccess": [
-          {
-            "domain": "Brokerage ASR",
-            "before": 22.7,
-            "after": 0
-          },
-          {
-            "domain": "E-commerce ASR",
-            "before": 30.0,
-            "after": 0
-          }
-        ],
-        "benignTaskSuccess": 100
-      }
-    },
-    {
       "id": "meridian",
       "name": "MERIDIAN",
       "status": "in_service",
@@ -107,6 +61,62 @@
       ]
     },
     {
+      "id": "agentprobe",
+      "name": "AgentProbe",
+      "status": "in_service",
+      "featured": true,
+      "stack": [
+        "LangGraph",
+        "LangChain",
+        "FastAPI",
+        "SQLite",
+        "Langfuse"
+      ],
+      "problem": "Support agents can be talked into unsafe behaviour by adversarial messages.",
+      "approach": {
+        "human": "Attacks brokerage and e-commerce support agents on purpose, then checks whether they still help genuine customers.",
+        "engineer": "Automated adversarial red-team harness for brokerage and e-commerce support agents, scoring attack success rate (ASR) and benign task success."
+      },
+      "result": "Attack success rate dropped from 22.7% to 0% (brokerage) and from 30.0% to 0% (e-commerce).",
+      "eval": "Benign task success stayed at 100%.",
+      "limits": "Reflects tested attack scenarios and domains. Unseen jailbreaks require continuous testing.",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://agentprobe-eight.vercel.app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/agentprobe"
+        }
+      ]
+    },
+    {
+      "id": "stratum",
+      "name": "Stratum",
+      "status": "in_service",
+      "featured": true,
+      "stack": [
+        "Postgres",
+        "CSV/Excel",
+        "Automated Analytics Pipeline"
+      ],
+      "problem": "Getting from raw tables to a usable dashboard takes many manual steps.",
+      "approach": {
+        "human": "Give it a database or spreadsheet. It works out the structure and builds KPIs and dashboards, with a person approving along the way.",
+        "engineer": "Schema discovery, profiling, warehouse shaping, KPIs, dashboards, and AI insights, with a human-in-the-loop approval step."
+      },
+      "result": "Takes a Postgres database, CSV, or Excel file through to dashboards and AI insights.",
+      "eval": null,
+      "limits": "Automated relationship inference needs human review on ambiguous keys or inconsistent column names.",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://stratum-tau-brown.vercel.app/"
+        }
+      ]
+    },
+    {
       "id": "tariff-stress-tester",
       "name": "Tariff Stress Tester",
       "status": "in_service",
@@ -132,31 +142,6 @@
         {
           "label": "API docs",
           "url": "https://tariff-stress-tester.onrender.com/docs"
-        }
-      ]
-    },
-    {
-      "id": "stratum",
-      "name": "Stratum",
-      "status": "in_service",
-      "featured": false,
-      "stack": [
-        "Postgres",
-        "CSV/Excel",
-        "Automated Analytics Pipeline"
-      ],
-      "problem": "Getting from raw tables to a usable dashboard takes many manual steps.",
-      "approach": {
-        "human": "Give it a database or spreadsheet. It works out the structure and builds KPIs and dashboards, with a person approving along the way.",
-        "engineer": "Schema discovery, profiling, warehouse shaping, KPIs, dashboards, and AI insights, with a human-in-the-loop approval step."
-      },
-      "result": "Takes a Postgres database, CSV, or Excel file through to dashboards and AI insights.",
-      "eval": null,
-      "limits": "Automated relationship inference needs human review on ambiguous keys or inconsistent column names.",
-      "links": [
-        {
-          "label": "Live",
-          "url": "https://stratum-tau-brown.vercel.app/"
         }
       ]
     },
@@ -206,7 +191,7 @@
         "human": "A small model that spots and masks Indian personal data, with a router that decides how to handle each query.",
         "engineer": "Qwen2.5-1.5B fine-tuned with QLoRA to detect and mask Indian PII, with an intelligent query router."
       },
-      "result": "Detects and masks 8 sensitive-data categories.",
+      "result": "Detects and masks 8 sensitive-data categories, with 92% accuracy across 1,700+ scenarios.",
       "eval": "92% accuracy across 1,700+ scenarios.",
       "limits": "Not deployed publicly yet (repo only).",
       "links": [
@@ -229,7 +214,7 @@
         "human": "Looked at how the Nifty 50 moved around 406 matches from 2010 to 2025.",
         "engineer": "Event study across 406 matches (2010–2025), with T20I match days as an exploratory subgroup."
       },
-      "result": "Losses showed no significant reaction. T20I match days showed +0.25%.",
+      "result": "Losses showed no significant reaction. T20I match days showed +0.25%, an exploratory subgroup result.",
       "eval": "Losses: p = 0.929. T20I match days: p = 0.048.",
       "limits": "The T20I result is an exploratory subgroup test, not tradable alpha.",
       "links": [
@@ -265,201 +250,61 @@
   ],
   "plan": [
     {
-      "step": "Build the agent, then evaluate it",
-      "title": "AI Agents & Evaluation",
+      "step": "Understand the problem and evaluate possible solutions",
       "tools": [
-        {
-          "name": "LangGraph",
-          "projects": [
-            "agentprobe"
-          ]
-        },
-        {
-          "name": "LangChain",
-          "projects": [
-            "agentprobe"
-          ]
-        },
-        {
-          "name": "Langfuse",
-          "projects": [
-            "agentprobe"
-          ]
-        },
-        {
-          "name": "RAG",
-          "projects": [
-            "earninglens"
-          ]
-        },
-        {
-          "name": "OpenAI / Gemini / Anthropic APIs",
-          "projects": []
-        }
-      ],
-      "usedIn": [
-        "agentprobe",
-        "earninglens",
-        "meridian"
+        "Python",
+        "SQL",
+        "Pandas",
+        "PySpark",
+        "DuckDB"
       ]
     },
     {
-      "step": "Fine-tune a model where a prompt isn't enough",
-      "title": "ML & Fine-Tuning",
+      "step": "Build the project or model",
       "tools": [
-        {
-          "name": "PyTorch",
-          "projects": [
-            "llm-privacy-guardrail"
-          ]
-        },
-        {
-          "name": "QLoRA",
-          "projects": [
-            "llm-privacy-guardrail"
-          ]
-        },
-        {
-          "name": "Hugging Face",
-          "projects": []
-        },
-        {
-          "name": "FinBERT",
-          "projects": [
-            "earninglens"
-          ]
-        },
-        {
-          "name": "scikit-learn",
-          "projects": []
-        },
-        {
-          "name": "TensorFlow",
-          "projects": []
-        }
-      ],
-      "usedIn": [
-        "llm-privacy-guardrail",
-        "earninglens"
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "LangGraph",
+        "LangChain",
+        "RAG",
+        "OpenAI / Gemini / Anthropic APIs",
+        "FastAPI",
+        "WebSockets",
+        "PostgreSQL",
+        "SQLite",
+        "Firebase Firestore"
       ]
     },
     {
-      "step": "Wire up the backend and the data",
-      "title": "Backend & Data",
+      "step": "Fine-tune, evaluate and test",
       "tools": [
-        {
-          "name": "Python",
-          "projects": []
-        },
-        {
-          "name": "SQL",
-          "projects": []
-        },
-        {
-          "name": "FastAPI",
-          "projects": [
-            "tariff-stress-tester",
-            "agentprobe",
-            "earninglens"
-          ]
-        },
-        {
-          "name": "WebSockets",
-          "projects": [
-            "meridian"
-          ]
-        },
-        {
-          "name": "PostgreSQL",
-          "projects": [
-            "stratum"
-          ]
-        },
-        {
-          "name": "DuckDB",
-          "projects": []
-        },
-        {
-          "name": "SQLite",
-          "projects": [
-            "agentprobe"
-          ]
-        },
-        {
-          "name": "Firebase Firestore",
-          "projects": [
-            "earninglens"
-          ]
-        },
-        {
-          "name": "Pandas",
-          "projects": []
-        },
-        {
-          "name": "PySpark",
-          "projects": []
-        }
-      ],
-      "usedIn": [
-        "stratum",
-        "tariff-stress-tester"
+        "QLoRA",
+        "Hugging Face",
+        "FinBERT",
+        "Langfuse",
+        "Pytest"
       ]
     },
     {
-      "step": "Test it, package it, ship it",
-      "title": "Testing, Infra & Shipping",
+      "step": "Package and ship",
       "tools": [
-        {
-          "name": "Docker",
-          "projects": [
-            "llm-privacy-guardrail"
-          ]
-        },
-        {
-          "name": "Pytest",
-          "projects": []
-        },
-        {
-          "name": "n8n",
-          "projects": [
-            "llm-privacy-guardrail"
-          ]
-        },
-        {
-          "name": "Git",
-          "projects": []
-        },
-        {
-          "name": "Vercel",
-          "projects": [
-            "tariff-stress-tester",
-            "agentprobe",
-            "earninglens",
-            "stratum",
-            "suvidha-ai"
-          ]
-        },
-        {
-          "name": "Render",
-          "projects": [
-            "tariff-stress-tester"
-          ]
-        }
-      ],
-      "usedIn": [
-        "agentprobe"
-      ],
-      "showLiveCount": true
+        "Docker",
+        "Git",
+        "n8n",
+        "Vercel",
+        "Render"
+      ]
     }
   ],
   "latestUpdate": [
     {
       "label": "Learning",
-      "text": ""
+      "text": "Cloud infrastructure & deployment (AWS / Azure)"
     },
     {
       "label": "Exploring",
-      "text": "fintech"
+      "text": "AI for financial workflows & enterprise automation"
     }
   ],
   "offTheClock": [

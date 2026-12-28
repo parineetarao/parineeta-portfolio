@@ -28,7 +28,7 @@ const REASONS = [
   },
   {
     key: "honest",
-    text: "Lists known limits on the project cards, and reports null results as null results.",
+    text: "Reports null results as null results. See the cricket study.",
   },
   {
     key: "caveat",

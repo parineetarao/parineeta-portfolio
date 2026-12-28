@@ -6,8 +6,6 @@ export function DevChecklist() {
   const gaps = [
     ...latestUpdate.filter((r) => !r.text).map((r) => `Latest update: "${r.label}" is a placeholder`),
     ...projects.flatMap((p) => [
-      ...(p.eval === null ? [`${p.name}: eval shows "Not documented here yet."`] : []),
-      ...(p.limits === null ? [`${p.name}: known limits show "Not documented here yet."`] : []),
       ...(p.status === "research" ? [`${p.name}: confirm public link`] : []),
       ...p.links
         .filter((l) => l.url === GITHUB_URL || !l.url.startsWith("http"))

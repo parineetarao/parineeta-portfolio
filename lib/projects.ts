@@ -6,33 +6,21 @@ export type Project = {
   id: string;
   name: string;
   status: Status;
-  /** Featured projects show first; the rest sit behind "See all". */
+  /** Featured projects show first; the rest sit behind "View more". */
   featured: boolean;
   stack: string[];
   problem: string;
   approach: { human: string; engineer: string };
   result: string;
-  /** null renders as "Not documented here yet." */
+  /** eval and limits are kept as notes. The cards do not show them. */
   eval: string | null;
   limits: string | null;
   /** A url that does not start with http renders as "pending". */
   links: { label: string; url: string }[];
-  metrics?: {
-    attackSuccess: { domain: string; before: number; after: number }[];
-    benignTaskSuccess: number;
-  };
-};
-
-export type PlanStep = {
-  step: string;
-  title: string;
-  tools: { name: string; projects: string[] }[];
-  usedIn: string[];
-  showLiveCount?: boolean;
 };
 
 export const projects = data.projects as Project[];
-export const plan: PlanStep[] = data.plan;
+export const plan = data.plan;
 export const task = data.task;
 
 export const timeline = data.timeline;

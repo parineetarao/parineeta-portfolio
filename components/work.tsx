@@ -4,7 +4,6 @@ import { useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { isReady, projects, STATUSES, type Project } from "@/lib/projects";
 import { AgentLog } from "./agent-log";
-import { ProjectDemo } from "./demos";
 import { Beat, ChapterSection, Scene } from "./scene";
 import { useStory } from "./story-provider";
 
@@ -20,11 +19,8 @@ const AT = {
   problem: 200,
   approach: 420,
   result: 640,
-  eval: 820,
-  limits: 960,
-  links: 1080,
-  demo: 1200,
-  badge: 1450,
+  links: 820,
+  badge: 1050,
 };
 
 function VoiceToggle({
@@ -73,8 +69,6 @@ function Row({ label, at, children }: { label: string; at: number; children: Rea
     </Beat>
   );
 }
-
-const undocumented = <span className="text-muted">Not documented here yet.</span>;
 
 function ProjectCard({ project }: { project: Project }) {
   const [voice, setVoice] = useState<Voice>("human");
@@ -131,12 +125,6 @@ function ProjectCard({ project }: { project: Project }) {
         <Row label="RESULT" at={AT.result}>
           {project.result}
         </Row>
-        <Row label="EVAL" at={AT.eval}>
-          {project.eval ?? undocumented}
-        </Row>
-        <Row label="KNOWN LIMITS" at={AT.limits}>
-          {project.limits ?? undocumented}
-        </Row>
         <Row label="LINKS" at={AT.links}>
           <span className="flex flex-wrap gap-x-5">
             {project.links.map(({ label, url }) =>
@@ -160,10 +148,6 @@ function ProjectCard({ project }: { project: Project }) {
           </span>
         </Row>
       </dl>
-
-      <Beat at={AT.demo}>
-        <ProjectDemo project={project} />
-      </Beat>
     </Beat>
   );
 }
@@ -200,8 +184,8 @@ export function Work() {
             key={project.id}
             chapter="work"
             line={0.8}
-            ms={2000}
-            hold={700}
+            ms={1600}
+            hold={600}
             data-collapsed={project.featured || showAll ? undefined : ""}
           >
             <ProjectCard project={project} />
