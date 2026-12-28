@@ -23,25 +23,21 @@ export type Project = {
   };
 };
 
-export type ToolGroup = {
+export type PlanStep = {
+  step: string;
   title: string;
-  icon: string;
-  /** A tool with no recorded project renders as plain text, not a button. */
   tools: { name: string; projects: string[] }[];
   usedIn: string[];
   showLiveCount?: boolean;
 };
 
 export const projects = data.projects as Project[];
-export const toolkit: ToolGroup[] = data.toolkit;
+export const plan: PlanStep[] = data.plan;
+export const task = data.task;
 
-/** An empty `whyAI` shows a marked placeholder tile. */
-export const about = data.about;
-export const journey = data.journey;
-export const howIWork = data.howIWork;
+export const timeline = data.timeline;
 /** A line with empty `text` shows a marked placeholder. */
-export const rightNow = data.rightNow;
-/** A polaroid with an empty `photo` (a path under /public) shows an illustration instead. */
+export const latestUpdate = data.latestUpdate;
 export const offTheClock = data.offTheClock;
 
 export const isReady = (link: { url: string }) => link.url.startsWith("http");
@@ -50,8 +46,6 @@ export const isReady = (link: { url: string }) => link.url.startsWith("http");
 export const liveProjects = projects.filter(
   (p) => p.status === "in_service" && p.links.some((l) => l.label === "Live" && isReady(l)),
 );
-
-export const interests = data.interests;
 
 /** An empty answer renders as "answer not written yet". `todo` shows only in the dev checklist. */
 export const questions: {

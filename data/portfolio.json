@@ -1,87 +1,33 @@
 {
-  "about": {
-    "intro": "I'm in the final year of an AI & Data Science degree. I like coffee, fintech and meeting new people, ideally at the same table.",
-    "whyAI": "",
-    "tiles": [
-      {
-        "id": "city",
-        "title": "Based in Mumbai",
-        "more": "Looking for a role here too."
-      },
-      {
-        "id": "degree",
-        "title": "Graduating 2027",
-        "more": "B.Tech in AI & Data Science, K.J. Somaiya Institute of Technology."
-      },
-      {
-        "id": "role",
-        "title": "Looking for AI / FDE",
-        "more": "An AI/ML, Data Science, or Forward Deployed Engineering internship."
-      },
-      {
-        "id": "coffee",
-        "title": "Runs on coffee",
-        "more": "Press c on this page for a refill."
-      },
-      {
-        "id": "people",
-        "title": "Will talk to strangers",
-        "more": "Travelling, communicating, meeting new people. It's basically one hobby."
-      }
-    ]
-  },
+  "task": "evaluate Parineeta for AI roles",
   "projects": [
     {
-      "id": "tariff-stress-tester",
-      "name": "Tariff Stress Tester",
+      "id": "earninglens",
+      "name": "EarningLens",
       "status": "in_service",
       "featured": true,
       "stack": [
-        "Monte Carlo",
-        "FastAPI",
-        "Live market data"
+        "FinBERT",
+        "RAG",
+        "Firebase Firestore",
+        "FastAPI"
       ],
-      "problem": "A tariff change can move many assets at once, and a single forecast hides the range of outcomes.",
+      "problem": "Tone shifts across companies and quarters are hard to track by reading earnings calls one at a time.",
       "approach": {
-        "human": "Simulates thousands of possible market outcomes under three US tariff scenarios, then explains the result in plain English.",
-        "engineer": "10,000 correlated Monte Carlo paths under 3 US tariff scenarios, built from 2 years of live market data."
+        "human": "Tracks how tone and themes change across earnings calls, and answers questions about them.",
+        "engineer": "FinBERT sentence-level tone, theme tracking, and a RAG Q&A assistant over the indexed calls."
       },
-      "result": "Risk metrics, a scenario fan chart, and a plain-English AI summary in under 5 seconds.",
+      "result": "65,000+ earnings-call sentences indexed across 40 NSE-listed companies, 8 sectors, and 8 quarters.",
       "eval": null,
-      "limits": "Past correlations may not hold in a shock. Scenarios are assumptions, not forecasts.",
+      "limits": "Sentence-level tone misses broader paragraph sarcasm, hedging, and management context.",
       "links": [
         {
           "label": "Live",
-          "url": "https://tariff-stress-tester.vercel.app"
+          "url": "https://earning-lens.vercel.app/"
         },
         {
-          "label": "API docs",
-          "url": "https://tariff-stress-tester.onrender.com/docs"
-        }
-      ]
-    },
-    {
-      "id": "stratum",
-      "name": "Stratum",
-      "status": "in_service",
-      "featured": true,
-      "stack": [
-        "Postgres",
-        "CSV/Excel",
-        "Automated Analytics Pipeline"
-      ],
-      "problem": "Getting from raw tables to a usable dashboard takes many manual steps.",
-      "approach": {
-        "human": "Give it a database or spreadsheet. It works out the structure and builds KPIs and dashboards, with a person approving along the way.",
-        "engineer": "Schema discovery, profiling, warehouse shaping, KPIs, dashboards, and AI insights, with a human-in-the-loop approval step."
-      },
-      "result": "Takes a Postgres database, CSV, or Excel file through to dashboards and AI insights.",
-      "eval": null,
-      "limits": "Automated relationship inference needs human review on ambiguous keys or inconsistent column names.",
-      "links": [
-        {
-          "label": "Live",
-          "url": "https://stratum-tau-brown.vercel.app/"
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/earning-lens"
         }
       ]
     },
@@ -132,40 +78,10 @@
       }
     },
     {
-      "id": "earninglens",
-      "name": "EarningLens",
-      "status": "in_service",
-      "featured": false,
-      "stack": [
-        "FinBERT",
-        "RAG",
-        "Firebase Firestore",
-        "FastAPI"
-      ],
-      "problem": "Tone shifts across companies and quarters are hard to track by reading earnings calls one at a time.",
-      "approach": {
-        "human": "Tracks how tone and themes change across earnings calls, and answers questions about them.",
-        "engineer": "FinBERT sentence-level tone, theme tracking, and a RAG Q&A assistant over the indexed calls."
-      },
-      "result": "65,000+ earnings-call sentences indexed across 40 NSE-listed companies, 8 sectors, and 8 quarters.",
-      "eval": null,
-      "limits": "Sentence-level tone misses broader paragraph sarcasm, hedging, and management context.",
-      "links": [
-        {
-          "label": "Live",
-          "url": "https://earning-lens.vercel.app/"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/parineetarao/earning-lens"
-        }
-      ]
-    },
-    {
       "id": "meridian",
       "name": "MERIDIAN",
       "status": "in_service",
-      "featured": false,
+      "featured": true,
       "stack": [
         "Multi-agent AI",
         "WebSockets",
@@ -187,6 +103,60 @@
         {
           "label": "GitHub",
           "url": "https://github.com/parineetarao/meridian-intelligence"
+        }
+      ]
+    },
+    {
+      "id": "tariff-stress-tester",
+      "name": "Tariff Stress Tester",
+      "status": "in_service",
+      "featured": false,
+      "stack": [
+        "Monte Carlo",
+        "FastAPI",
+        "Live market data"
+      ],
+      "problem": "A tariff change can move many assets at once, and a single forecast hides the range of outcomes.",
+      "approach": {
+        "human": "Simulates thousands of possible market outcomes under three US tariff scenarios, then explains the result in plain English.",
+        "engineer": "10,000 correlated Monte Carlo paths under 3 US tariff scenarios, built from 2 years of live market data."
+      },
+      "result": "Risk metrics, a scenario fan chart, and a plain-English AI summary in under 5 seconds.",
+      "eval": null,
+      "limits": "Past correlations may not hold in a shock. Scenarios are assumptions, not forecasts.",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://tariff-stress-tester.vercel.app"
+        },
+        {
+          "label": "API docs",
+          "url": "https://tariff-stress-tester.onrender.com/docs"
+        }
+      ]
+    },
+    {
+      "id": "stratum",
+      "name": "Stratum",
+      "status": "in_service",
+      "featured": false,
+      "stack": [
+        "Postgres",
+        "CSV/Excel",
+        "Automated Analytics Pipeline"
+      ],
+      "problem": "Getting from raw tables to a usable dashboard takes many manual steps.",
+      "approach": {
+        "human": "Give it a database or spreadsheet. It works out the structure and builds KPIs and dashboards, with a person approving along the way.",
+        "engineer": "Schema discovery, profiling, warehouse shaping, KPIs, dashboards, and AI insights, with a human-in-the-loop approval step."
+      },
+      "result": "Takes a Postgres database, CSV, or Excel file through to dashboards and AI insights.",
+      "eval": null,
+      "limits": "Automated relationship inference needs human review on ambiguous keys or inconsistent column names.",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://stratum-tau-brown.vercel.app/"
         }
       ]
     },
@@ -268,53 +238,15 @@
           "url": "https://github.com/parineetarao"
         }
       ]
-    },
-    {
-      "id": "state-capex",
-      "name": "State CapEx Underspending Study",
-      "status": "research",
-      "featured": false,
-      "stack": [
-        "Regression",
-        "State finance"
-      ],
-      "problem": "How much do states underspend on capital expenditure, and how widely does it vary?",
-      "approach": {
-        "human": "Compared capital spending gaps across Indian states and tested for a pattern.",
-        "engineer": "State finance regression, reported with its null result."
-      },
-      "result": "Wide dispersion: Manipur -49%, Himachal Pradesh +3%, Karnataka +6%.",
-      "eval": "The regression returned a genuine null result.",
-      "limits": null,
-      "links": [
-        {
-          "label": "GitHub profile",
-          "url": "https://github.com/parineetarao"
-        }
-      ]
     }
   ],
-  "journey": [
+  "timeline": [
     {
-      "kind": "College",
+      "kind": "Education",
       "title": "B.Tech in AI & Data Science",
       "place": "K.J. Somaiya Institute of Technology",
       "dates": "Aug 2023 – May 2027",
       "text": "Where it started. Final year now."
-    },
-    {
-      "kind": "Win",
-      "title": "KJSIT Campus Hackathon 2025",
-      "place": "",
-      "dates": "2025",
-      "text": "Won it, which qualified me for Smart India Hackathon 2025."
-    },
-    {
-      "kind": "Semi-final",
-      "title": "EY Techathon 6.0",
-      "place": "",
-      "dates": "2025",
-      "text": "Made it to the semi-final."
     },
     {
       "kind": "Internship",
@@ -331,24 +263,10 @@
       "text": "Built an AI-powered quotation system in Python across 4 workflow stages, integrated the Postmark email API, and tested it end-to-end on 20 client enquiries."
     }
   ],
-  "howIWork": [
+  "plan": [
     {
-      "front": "I test what I build",
-      "back": "If I made it, I've already tried to break it."
-    },
-    {
-      "front": "I say what's broken",
-      "back": "Better to hear it from me than from production."
-    },
-    {
-      "front": "I ship it",
-      "back": "Live and imperfect beats perfect and private."
-    }
-  ],
-  "toolkit": [
-    {
+      "step": "Build the agent, then evaluate it",
       "title": "AI Agents & Evaluation",
-      "icon": "agent",
       "tools": [
         {
           "name": "LangGraph",
@@ -386,8 +304,8 @@
       ]
     },
     {
+      "step": "Fine-tune a model where a prompt isn't enough",
       "title": "ML & Fine-Tuning",
-      "icon": "chip",
       "tools": [
         {
           "name": "PyTorch",
@@ -426,8 +344,8 @@
       ]
     },
     {
+      "step": "Wire up the backend and the data",
       "title": "Backend & Data",
-      "icon": "database",
       "tools": [
         {
           "name": "Python",
@@ -488,8 +406,8 @@
       ]
     },
     {
+      "step": "Test it, package it, ship it",
       "title": "Testing, Infra & Shipping",
-      "icon": "flask",
       "tools": [
         {
           "name": "Docker",
@@ -534,54 +452,32 @@
       "showLiveCount": true
     }
   ],
-  "rightNow": [
+  "latestUpdate": [
     {
       "label": "Learning",
       "text": ""
     },
     {
-      "label": "Curious about",
-      "text": ""
-    },
-    {
-      "label": "Currently exploring",
+      "label": "Exploring",
       "text": "fintech"
     }
   ],
-  "offTheClock": {
-    "polaroids": [
-      {
-        "id": "coffee",
-        "caption": "coffee",
-        "photo": ""
-      },
-      {
-        "id": "travelling",
-        "caption": "travelling",
-        "photo": ""
-      },
-      {
-        "id": "designing",
-        "caption": "designing",
-        "photo": ""
-      }
-    ],
-    "stickers": [
-      "fintech",
-      "communicating",
-      "meeting new people",
-      "building things"
-    ]
-  },
-  "interests": [
-    "coffee",
-    "fintech",
-    "travelling",
-    "communicating",
-    "meeting new people",
-    "building things",
-    "breaking things",
-    "designing"
+  "offTheClock": [
+    {
+      "id": "travelling",
+      "title": "Travelling",
+      "note": "while (weekend) { go(); }"
+    },
+    {
+      "id": "designing",
+      "title": "Designing",
+      "note": "two pixels to the left. perfect."
+    },
+    {
+      "id": "connecting",
+      "title": "Connecting with new people",
+      "note": "port open, accepting connections"
+    }
   ],
   "questions": [
     {
@@ -594,10 +490,9 @@
       "question": "Tell me about a project that failed or gave a null result.",
       "retrieve": "projects[status = research]",
       "sources": [
-        "State CapEx Underspending Study",
         "Cricket vs. Nifty 50 Event Study"
       ],
-      "answer": "My State CapEx regression returned a genuine null result, and I reported it as one. In my cricket study, losses showed no significant Nifty 50 reaction (p = 0.929). The T20I result (p = 0.048) is flagged as an exploratory subgroup test, not tradable alpha."
+      "answer": "My cricket study. I tested whether cricket results move the Nifty 50, and losses showed no significant reaction (p = 0.929). I reported it that way. The T20I result (p = 0.048) is flagged as an exploratory subgroup test, not tradable alpha."
     },
     {
       "question": "How do you evaluate an LLM application?",

@@ -72,7 +72,7 @@ export function Beat({
   ...rest
 }: {
   at?: number;
-  enter?: "rise" | "fade" | "drop" | "land" | "pulse" | "draw" | "grow";
+  enter?: "rise" | "fade" | "land" | "pulse" | "grow";
   as?: ElementType;
 } & HTMLAttributes<HTMLElement>) {
   return (
@@ -157,6 +157,12 @@ export function SceneHeader({
   return (
     <Scene chapter={chapter} ms={typed + 700} hold={typed + 350}>
       <p className="font-mono text-[0.8125rem] leading-6 text-accent">
+        <Beat
+          as="span"
+          enter="fade"
+          aria-hidden
+          className="mr-2.5 inline-block size-[7px] rounded-full bg-accent align-middle"
+        />
         <Type text={caption} charMs={CAPTION_CHAR_MS} cursor />
       </p>
       <Beat at={typed + 80}>

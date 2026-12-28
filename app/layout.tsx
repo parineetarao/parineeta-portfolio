@@ -9,7 +9,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   title: "Parineeta Rao · AI & Data Science",
   description:
-    "Final-year AI & Data Science student in Mumbai. I build, evaluate and ship AI systems, then try to break them.",
+    "Final-year AI & Data Science student in Mumbai. I like to build, evaluate and ship AI systems.",
 };
 
 export const viewport: Viewport = { themeColor: "#090b0c" };

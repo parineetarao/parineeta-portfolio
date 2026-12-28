@@ -1,18 +1,17 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { About } from "@/components/about";
 import { AskDialog } from "@/components/ask-dialog";
-import { Contact } from "@/components/contact";
 import { DevChecklist } from "@/components/dev-checklist";
 import { Hero } from "@/components/hero";
-import { HowIWork } from "@/components/how-i-work";
-import { Journey } from "@/components/journey";
 import { OffTheClock } from "@/components/off-the-clock";
+import { Plan } from "@/components/plan";
 import { ProgressMenu, ProgressStrip } from "@/components/progress-menu";
-import { RightNow } from "@/components/right-now";
 import { StoryProvider } from "@/components/story-provider";
 import { Toaster } from "@/components/toaster";
+import { Timeline } from "@/components/timeline";
 import { TopBar } from "@/components/top-bar";
+import { Update } from "@/components/update";
+import { Verdict } from "@/components/verdict";
 import { Work } from "@/components/work";
 
 export default function Page() {
@@ -22,7 +21,7 @@ export default function Page() {
   return (
     <StoryProvider>
       <a
-        href="#about"
+        href="#work"
         className="btn btn-solid fixed top-3 left-4 z-50 -translate-y-20 focus:translate-y-0"
       >
         Skip to content
@@ -32,13 +31,12 @@ export default function Page() {
       <div className="mx-auto flex max-w-[1440px]">
         <main className="min-w-0 flex-1 px-4 sm:px-6">
           <Hero hasPhoto={hasPhoto} />
-          <About hasPhoto={hasPhoto} />
           <Work />
-          <Journey />
-          <HowIWork />
-          <RightNow />
+          <Timeline />
+          <Plan />
+          <Update />
           <OffTheClock />
-          <Contact />
+          <Verdict />
         </main>
         <ProgressMenu />
       </div>

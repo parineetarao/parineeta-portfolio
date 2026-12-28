@@ -2,14 +2,13 @@ export type Chapter = { id: string; label: string };
 
 /** The page in order. Drives the progress menu, the "Next chapter" control and the n key. */
 export const CHAPTERS: Chapter[] = [
-  { id: "intro", label: "Intro" },
-  { id: "about", label: "About me" },
-  { id: "work", label: "Selected work" },
-  { id: "journey", label: "Journey" },
-  { id: "how", label: "How I work" },
-  { id: "now", label: "Right now" },
+  { id: "intro", label: "Task" },
+  { id: "work", label: "Projects" },
+  { id: "timeline", label: "Timeline" },
+  { id: "plan", label: "Plan and stack" },
+  { id: "update", label: "Latest update" },
   { id: "off", label: "Off the clock" },
-  { id: "contact", label: "Contact" },
+  { id: "contact", label: "Verdict" },
 ];
 
 export const chapterIndex = (id: string) => CHAPTERS.findIndex((c) => c.id === id);

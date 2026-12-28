@@ -3,9 +3,9 @@
 import { useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { isReady, projects, STATUSES, type Project } from "@/lib/projects";
+import { AgentLog } from "./agent-log";
 import { ProjectDemo } from "./demos";
-import { Underlined } from "./marks";
-import { Beat, ChapterSection, Scene, SceneHeader } from "./scene";
+import { Beat, ChapterSection, Scene } from "./scene";
 import { useStory } from "./story-provider";
 
 type Voice = "human" | "engineer";
@@ -182,16 +182,24 @@ export function Work() {
 
   return (
     <ChapterSection id="work" labelledBy="work-title">
-      <SceneHeader chapter="work" caption="the work part" id="work-title">
-        Things I built (and <Underlined at={900}>broke</Underlined>)
-      </SceneHeader>
+      <AgentLog />
+      <Scene chapter="work" ms={600} hold={350} className="mt-10">
+        <Beat>
+          <h2
+            id="work-title"
+            className="scroll-mt-20 text-4xl leading-[1.1] font-bold tracking-[-0.03em] sm:text-5xl"
+          >
+            Projects
+          </h2>
+        </Beat>
+      </Scene>
 
-      <div id="projects" className="mt-8 space-y-5">
+      <div id="projects" className="mt-6 space-y-5">
         {cards.map((project) => (
           <Scene
             key={project.id}
             chapter="work"
-            line={0.7}
+            line={0.8}
             ms={2000}
             hold={700}
             data-collapsed={project.featured || showAll ? undefined : ""}
@@ -212,7 +220,7 @@ export function Work() {
               onClick={toggle}
               className="btn"
             >
-              {showAll ? "Show fewer" : `See all ${projects.length} projects`}
+              {showAll ? "Show fewer" : `View ${extra} more`}
               <span aria-hidden>{showAll ? "↑" : "↓"}</span>
             </button>
           </Beat>
