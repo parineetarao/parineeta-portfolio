@@ -52,7 +52,7 @@ function PixelDrawing({ id }: { id: string }) {
   const rows = BITMAPS[id];
   if (!rows) return null;
   return (
-    <svg aria-hidden viewBox="0 0 15 12" className="h-24 w-[7.5rem]">
+    <svg aria-hidden viewBox="0 0 15 12" className="h-24 w-[7.5rem] max-md:h-[4.5rem] max-md:w-[5.625rem]">
       {rows.flatMap((row, y) =>
         [...row].map((mark, x) =>
           mark === "." ? null : (
@@ -87,7 +87,7 @@ export function OffTheClock() {
             chapter="off"
             ms={1500}
             hold={450}
-            className="bg-card p-5 max-md:flex max-md:items-center max-md:gap-6"
+            className="bg-card p-5 max-md:flex max-md:items-center max-md:gap-4 max-md:p-4"
           >
             <Beat enter="fade" className="shrink-0">
               <PixelDrawing id={id} />

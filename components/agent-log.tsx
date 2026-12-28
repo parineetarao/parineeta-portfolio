@@ -76,7 +76,7 @@ export function AgentLog() {
             <button
               type="button"
               onClick={runAgent}
-              className="link-quiet shrink-0"
+              className="link-quiet shrink-0 max-lg:-my-2 max-lg:py-3.5"
             >
               Run again
             </button>

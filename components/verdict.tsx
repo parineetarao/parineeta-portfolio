@@ -77,14 +77,14 @@ export function Verdict() {
               </Beat>
             ))}
           </dl>
-          <div className="mt-7 flex flex-wrap gap-2.5">
+          <div className="mt-7 flex flex-wrap gap-2.5 max-sm:grid max-sm:grid-cols-2">
             {links.map(({ label, href, primary, external, onClick }, i) => (
               <Beat key={label} enter="pulse" at={buttonsAt + i * 110}>
                 <a
                   href={href}
                   onClick={onClick}
                   {...(external && { target: "_blank", rel: "noopener" })}
-                  className={`btn ${primary ? "btn-accent" : ""}`}
+                  className={`btn max-sm:w-full ${primary ? "btn-accent" : ""}`}
                 >
                   {label} {external && <span aria-hidden>↗</span>}
                 </a>
@@ -96,7 +96,7 @@ export function Verdict() {
       <footer className="border-t border-line pt-6 pb-10 font-mono text-xs leading-5 text-muted">
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-1.5">
           <p>Parineeta Rao · K.J. Somaiya Institute of Technology, Mumbai</p>
-          <p className="ml-auto text-right">No LLMs were harmed in the making of this page.</p>
+          <p className="sm:ml-auto sm:text-right">No LLMs were harmed in the making of this page.</p>
         </div>
       </footer>
     </>

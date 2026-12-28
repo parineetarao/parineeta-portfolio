@@ -115,7 +115,7 @@ export function Portrait({ at, buildMs, resolveMs }: { at: number; buildMs: numb
         width={828}
         height={819}
         preload
-        sizes="(min-width: 1280px) 420px, (min-width: 1024px) 330px, (min-width: 768px) 300px, 320px"
+        sizes="(min-width: 1280px) 420px, (min-width: 1024px) 330px, (min-width: 768px) 300px, 288px"
         className="portrait-img aspect-square w-full object-cover"
       />
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />

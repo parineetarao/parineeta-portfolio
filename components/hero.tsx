@@ -73,17 +73,18 @@ export function Hero({ hasPhoto }: { hasPhoto: boolean }) {
       <Scene
         chapter="intro"
         ms={END}
-        className="grid items-center gap-x-10 gap-y-8 pt-8 pb-12 md:min-h-[calc(100svh-7rem)] md:grid-cols-[minmax(0,1fr)_300px] lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[minmax(0,1fr)_330px] lg:py-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:pr-8"
+        className="grid items-center gap-x-10 gap-y-8 pt-8 pb-12 max-md:gap-y-0 max-md:pt-6 md:min-h-[calc(100svh-7rem)] md:grid-cols-[minmax(0,1fr)_300px] lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[minmax(0,1fr)_330px] lg:py-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:pr-8"
       >
-        <div>
+        {/* On phones this column dissolves, so the photo sits between the line and the task. */}
+        <div className="max-md:contents">
           <Greeting />
-          <p className="mt-4 text-lg leading-7 text-muted">
+          <p className="mt-4 text-lg leading-7 text-muted max-md:mt-3 max-md:text-base">
             <Type text={LINE} at={AT.line} charMs={LINE_MS} cursor />
           </p>
 
           <Beat
             at={AT.box}
-            className="mt-7 max-w-[36rem] rounded-xl border border-line-strong bg-card p-3.5 sm:p-4"
+            className="mt-7 max-w-[36rem] rounded-xl max-md:order-1 max-md:mt-5 max-md:w-full border border-line-strong bg-card p-3.5 sm:p-4"
           >
             <p className="font-mono text-xs leading-5 text-muted">task</p>
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
@@ -93,18 +94,18 @@ export function Hero({ hasPhoto }: { hasPhoto: boolean }) {
                 </span>
                 <Type text={task} at={AT.taskText} charMs={TASK_MS} cursor="stay" />
               </p>
-              <Beat at={AT.run}>
+              <Beat at={AT.run} className="max-sm:w-full">
                 <button
                   type="button"
                   onClick={runAgent}
-                  className="btn btn-accent"
+                  className="btn btn-accent max-sm:w-full"
                 >
                   Run agent <span aria-hidden>↵</span>
                 </button>
               </Beat>
             </div>
           </Beat>
-          <Beat at={AT.run + 200} className="mt-4 flex flex-wrap gap-x-5 text-[0.8125rem] leading-6">
+          <Beat at={AT.run + 200} className="mt-4 flex flex-wrap gap-x-5 text-[0.8125rem] leading-6 max-md:order-1 max-md:mt-2">
             <a href={RESUME_URL} download className="link-quiet">
               Download resume
             </a>
@@ -118,7 +119,7 @@ export function Hero({ hasPhoto }: { hasPhoto: boolean }) {
           </Beat>
         </div>
 
-        <div className="max-md:max-w-80">
+        <div className="max-md:mt-5 max-md:flex max-md:items-end max-md:gap-4 max-md:[&>:first-child]:w-[62%] max-md:[&>:first-child]:max-w-72 max-md:[&>:first-child]:shrink-0">
           {hasPhoto ? (
             <Portrait at={AT.photo} buildMs={BUILD_MS} resolveMs={RESOLVE_MS} />
           ) : (

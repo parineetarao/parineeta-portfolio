@@ -50,7 +50,7 @@ function VoiceToggle({
           type="button"
           aria-pressed={voice === id}
           onClick={() => onChange(id)}
-          className={`relative h-8 cursor-pointer px-2.5 transition-colors ${
+          className={`relative h-8 cursor-pointer px-2.5 max-lg:h-10 max-lg:px-3.5 transition-colors ${
             voice === id ? "text-fg" : "text-muted hover:text-fg"
           }`}
         >
@@ -91,7 +91,7 @@ function ProjectCard({ project }: { project: Project }) {
             {project.stack.join(" · ")}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 max-sm:w-full max-sm:justify-between">
           <Beat as="span" enter="land" at={AT.badge}>
             <span
               className={`rounded-full border px-2.5 py-0.5 text-xs whitespace-nowrap ${status.badge}`}
@@ -135,7 +135,7 @@ function ProjectCard({ project }: { project: Project }) {
                   target="_blank"
                   rel="noopener"
                   aria-label={`${project.name}: ${label}`}
-                  className="text-accent underline-offset-4 hover:underline"
+                  className="text-accent underline-offset-4 hover:underline max-lg:-my-1 max-lg:py-2.5"
                 >
                   [ {label} ↗ ]
                 </a>
@@ -202,7 +202,7 @@ export function Work() {
               aria-expanded={showAll}
               aria-controls="projects"
               onClick={toggle}
-              className="btn"
+              className="btn max-sm:w-full"
             >
               {showAll ? "Show fewer" : `View ${extra} more`}
               <span aria-hidden>{showAll ? "↑" : "↓"}</span>

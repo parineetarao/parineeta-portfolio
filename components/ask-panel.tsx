@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { questions } from "@/lib/projects";
 import { useStory } from "./story-provider";
 
@@ -27,6 +27,13 @@ function StreamedAnswer({ text, className }: { text: string; className: string }
 export function AskPanel({ action }: { action?: ReactNode }) {
   const titleId = useId();
   const [selected, setSelected] = useState<number | null>(null);
+  const output = useRef<HTMLDivElement>(null);
+
+  // On a small phone the answer can start below the visible part of the dialog.
+  useEffect(() => {
+    if (selected !== null) output.current?.scrollIntoView({ block: "nearest" });
+  }, [selected]);
+
   const entry = selected === null ? null : questions[selected];
   const answer = entry?.answer.trim() || "answer not written yet";
   const missing = !entry?.answer.trim();
@@ -42,7 +49,7 @@ export function AskPanel({ action }: { action?: ReactNode }) {
           <h3 id={titleId} className="text-base font-semibold tracking-tight">
             Ask my portfolio
           </h3>
-          <span className="rounded-full bg-line px-2.5 py-1 font-mono text-[0.6875rem] leading-4 text-muted">
+          <span className="rounded-full bg-line px-2.5 max-sm:rounded-lg py-1 font-mono text-[0.6875rem] leading-4 text-muted">
             scripted from portfolio JSON · no live LLM
           </span>
         </div>
@@ -56,7 +63,7 @@ export function AskPanel({ action }: { action?: ReactNode }) {
             type="button"
             aria-pressed={selected === i}
             onClick={() => setSelected(i)}
-            className={`cursor-pointer rounded-2xl border px-3.5 py-1.5 text-left text-[0.8125rem] leading-5 transition-colors ${
+            className={`cursor-pointer rounded-2xl border px-3.5 py-1.5 text-left text-[0.8125rem] leading-5 transition-colors max-lg:py-3 ${
               selected === i
                 ? "border-accent bg-accent/10"
                 : "border-line-strong hover:border-faint hover:bg-line/50"
@@ -67,7 +74,10 @@ export function AskPanel({ action }: { action?: ReactNode }) {
         ))}
       </div>
 
-      <div className="mt-4 min-h-[15rem] rounded-lg border border-line bg-bg p-3.5 font-mono text-[0.8125rem] leading-6 text-muted sm:min-h-[8.5rem] sm:p-4">
+      <div
+        ref={output}
+        className="mt-4 min-h-[15rem] rounded-lg border border-line bg-bg p-3.5 font-mono text-[0.8125rem] leading-6 text-muted sm:min-h-[8.5rem] sm:p-4"
+      >
         {entry ? (
           <div key={selected} aria-hidden>
             <p>

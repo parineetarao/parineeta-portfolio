@@ -63,6 +63,10 @@ section[tabindex="-1"]:focus {
     background-color 150ms,
     border-color 150ms,
     transform 100ms;
+  /* Below the desktop layout, controls are sized for thumbs. */
+  @variant max-lg {
+    height: 2.75rem;
+  }
   &:hover:not(:disabled) {
     background: var(--color-line);
     border-color: var(--color-faint);
@@ -104,6 +108,9 @@ section[tabindex="-1"]:focus {
   text-decoration-color: var(--color-faint);
   text-underline-offset: 4px;
   transition: color 150ms;
+  @variant max-lg {
+    padding-block: 0.625rem;
+  }
   &:hover {
     color: var(--color-fg);
   }

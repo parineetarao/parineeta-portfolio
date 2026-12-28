@@ -10,7 +10,7 @@ function ChapterList({ onSelect }: { onSelect?: () => void }) {
   const { active, playChapter } = useStory();
   return (
     <ol className="relative">
-      <li aria-hidden className="absolute inset-y-4 left-[3px] w-px bg-line-strong">
+      <li aria-hidden className="absolute inset-y-4 left-[3px] max-lg:inset-y-[1.375rem] w-px bg-line-strong">
         <span
           className="absolute inset-0 origin-top bg-accent transition-transform duration-300"
           style={{ transform: `scaleY(${active / (CHAPTERS.length - 1)})` }}
@@ -26,7 +26,7 @@ function ChapterList({ onSelect }: { onSelect?: () => void }) {
               onSelect?.();
               playChapter(i);
             }}
-            className={`relative flex h-8 items-center gap-3 text-[0.8125rem] whitespace-nowrap transition-colors xl:text-sm ${
+            className={`relative flex h-8 items-center max-lg:h-11 gap-3 text-[0.8125rem] whitespace-nowrap transition-colors xl:text-sm ${
               i === active ? "font-medium text-fg" : "text-muted hover:text-fg"
             }`}
           >

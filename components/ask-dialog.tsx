@@ -26,7 +26,7 @@ export function AskDialog() {
     >
       <AskPanel
         action={
-          <button type="button" onClick={() => setAskOpen(false)} className="btn h-8 px-3 text-xs">
+          <button type="button" onClick={() => setAskOpen(false)} className="btn h-8 px-3 text-xs max-lg:h-11 max-lg:text-[0.8125rem]">
             Close
           </button>
         }
