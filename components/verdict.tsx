@@ -6,7 +6,7 @@ import { Beat, ChapterSection, Scene, Type, typeMs } from "./scene";
 import { useStory } from "./story-provider";
 
 const CAPTION = "agent finished. returned:";
-const VERDICT = "Worth an interview.";
+const VERDICT = "Worth a conversation.";
 const CAPTION_MS = 26;
 const VERDICT_MS = 55;
 const verdictAt = typeMs(CAPTION, CAPTION_MS) + 250;
@@ -94,10 +94,10 @@ export function Verdict() {
         </Scene>
       </ChapterSection>
       <footer className="border-t border-line pt-6 pb-10 font-mono text-xs leading-5 text-muted">
-        <p>Parineeta Rao · K.J. Somaiya Institute of Technology, Mumbai</p>
-        <p className="mt-1.5">
-          No LLMs were harmed in the making of this page.
-        </p>
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-1.5">
+          <p>Parineeta Rao · K.J. Somaiya Institute of Technology, Mumbai</p>
+          <p className="ml-auto text-right">No LLMs were harmed in the making of this page.</p>
+        </div>
       </footer>
     </>
   );
