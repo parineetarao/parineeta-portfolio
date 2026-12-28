@@ -326,59 +326,41 @@
   ],
   "questions": [
     {
-      "question": "What would you work on in your first month?",
+      "question": "What are you looking for, and when can you start?",
       "retrieve": "target_role",
       "sources": [],
-      "answer": ""
+      "answer": "An AI/ML, Data Science, or Forward Deployed Engineering internship in Mumbai (3–6 months). Final-year B.Tech student graduating May 2027."
     },
     {
-      "question": "Tell me about a project that failed or gave a null result.",
-      "retrieve": "projects[status = research]",
+      "question": "What's actually live right now?",
+      "retrieve": "projects[status]",
+      "sources": [],
+      "answer": "Five projects are live and clickable: AgentProbe, EarningLens, Tariff Stress Tester, Stratum, and MERIDIAN. SuvidhaAI has a live frontend with the backend still in progress, and LLM Privacy Guardrail is on GitHub only."
+    },
+    {
+      "question": "Have you worked on real teams or products?",
+      "retrieve": "timeline[internships]",
       "sources": [
-        "Cricket vs. Nifty 50 Event Study"
+        "Green Earth",
+        "ClarityLeap"
       ],
-      "answer": "My cricket study. I tested whether cricket results move the Nifty 50, and losses showed no significant reaction (p = 0.929). I reported it that way. The T20I result (p = 0.048) is flagged as an exploratory subgroup test, not tradable alpha."
-    },
-    {
-      "question": "How do you evaluate an LLM application?",
-      "retrieve": "projects[evals]",
-      "sources": [
-        "AgentProbe"
-      ],
-      "answer": "I check two things: whether it fails under attack, and whether it still does its job. In AgentProbe, attack success rate dropped from 22.7% to 0% (brokerage) and from 30.0% to 0% (e-commerce), while benign task success stayed at 100%. The limit: that only covers tested attack scenarios and domains."
-    },
-    {
-      "question": "Which project is closest to production, and what's still missing?",
-      "retrieve": "projects[status, limits]",
-      "sources": [],
-      "answer": ""
-    },
-    {
-      "question": "How do you explain technical work to non-technical people?",
-      "retrieve": "about",
-      "sources": [],
-      "answer": ""
-    },
-    {
-      "question": "Why fintech?",
-      "retrieve": "about",
-      "sources": [],
-      "answer": ""
+      "answer": "Yes — two AI internships. At Green Earth, I built a 4-stage Python quotation workflow with Postmark email integration and tested it end-to-end on 20 client enquiries. At ClarityLeap, I evaluated AI outputs across 10+ open-source repos and logged reproducible failures over 3 testing cycles."
     },
     {
       "question": "What are you strongest at, and what are you still learning?",
-      "retrieve": "about",
+      "retrieve": "plan, latest_update",
       "sources": [],
-      "answer": ""
+      "answer": "Strongest at Python backends, LLMs, RAG, and agent workflows. Currently deepening my cloud deployment skills (AWS / Azure) and getting sharper at end-to-end automation."
     },
     {
-      "question": "What are you looking for, and when can you start?",
-      "retrieve": "target_role",
+      "question": "Why fintech & enterprise AI?",
+      "retrieve": "projects[fintech, enterprise]",
       "sources": [
-        "portfolio.json"
+        "EarningLens",
+        "Tariff Stress Tester",
+        "Stratum"
       ],
-      "answer": "An AI/ML, Data Science, or Forward Deployed Engineering internship in Mumbai, for 3–6 months.",
-      "todo": "Add your start date to this answer."
+      "answer": "I'm curious about how financial and business systems actually run, and I like building AI that solves real operational bottlenecks. That's what led me to build EarningLens, Tariff Stress Tester, and Stratum."
     }
   ]
 }
