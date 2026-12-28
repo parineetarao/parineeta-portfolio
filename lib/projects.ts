@@ -30,11 +30,6 @@ export const offTheClock = data.offTheClock;
 
 export const isReady = (link: { url: string }) => link.url.startsWith("http");
 
-/** In service with a working live URL. MERIDIAN joins once its placeholder is replaced. */
-export const liveProjects = projects.filter(
-  (p) => p.status === "in_service" && p.links.some((l) => l.label === "Live" && isReady(l)),
-);
-
 /** An empty answer renders as "answer not written yet". `todo` shows only in the dev checklist. */
 export const questions: {
   question: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import { liveProjects, projects, timeline } from "@/lib/projects";
+import { timeline } from "@/lib/projects";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/lib/site";
 import { Beat, ChapterSection, Scene, Type, typeMs } from "./scene";
 import { useStory } from "./story-provider";
@@ -13,23 +13,17 @@ const verdictAt = typeMs(CAPTION, CAPTION_MS) + 250;
 const reasonsAt = verdictAt + typeMs(VERDICT, VERDICT_MS) + 300;
 
 const internships = timeline.filter((t) => t.kind === "Internship").length;
-const probe = projects.find((p) => p.id === "agentprobe");
 
-/* The case for a call back. Every figure comes from portfolio.json. */
+/* The case for a call back. */
 const REASONS = [
-  {
-    key: "ships",
-    text: `${liveProjects.length} projects are live. Open any of them right now.`,
-  },
-  ...(probe ? [{ key: "evaluates", text: `${probe.name}: ${probe.result} ${probe.eval ?? ""}` }] : []),
+  { key: "ships", text: "Takes ideas from a first prototype to a live, working product." },
+  { key: "evaluates", text: "Tests and measures AI systems before calling them done." },
   {
     key: "experience",
     text: `${internships} AI internships: one testing models, one building an AI-powered quotation system.`,
   },
-  {
-    key: "honest",
-    text: "Reports null results as null results. See the cricket study.",
-  },
+  { key: "learns", text: "Quick learner. Picks up new tools by building with them." },
+  { key: "communicates", text: "Strong communicator. Makes technical work easy to follow." },
   {
     key: "caveat",
     text: "Parineeta wrote this agent, so the judge is biased. Please verify with a conversation.",
@@ -100,12 +94,9 @@ export function Verdict() {
         </Scene>
       </ChapterSection>
       <footer className="border-t border-line pt-6 pb-10 font-mono text-xs leading-5 text-muted">
-        <div className="flex flex-wrap justify-between gap-x-8 gap-y-1.5">
-          <p>Parineeta Rao · K.J. Somaiya Institute of Technology, Mumbai</p>
-          <p>{"// TODO: sleep"}</p>
-        </div>
+        <p>Parineeta Rao · K.J. Somaiya Institute of Technology, Mumbai</p>
         <p className="mt-1.5">
-          No LLMs were harmed in the making of this page (several were red-teamed).
+          No LLMs were harmed in the making of this page.
         </p>
       </footer>
     </>

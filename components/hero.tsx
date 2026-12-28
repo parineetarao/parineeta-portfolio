@@ -73,7 +73,7 @@ export function Hero({ hasPhoto }: { hasPhoto: boolean }) {
       <Scene
         chapter="intro"
         ms={END}
-        className="grid items-center gap-x-10 gap-y-8 pt-8 pb-12 md:min-h-[calc(100svh-7rem)] md:grid-cols-[minmax(0,1fr)_340px] lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[minmax(0,1fr)_380px] lg:py-6 xl:grid-cols-[minmax(0,1fr)_500px]"
+        className="grid items-center gap-x-10 gap-y-8 pt-8 pb-12 md:min-h-[calc(100svh-7rem)] md:grid-cols-[minmax(0,1fr)_300px] lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[minmax(0,1fr)_330px] lg:py-6 xl:grid-cols-[minmax(0,1fr)_420px]"
       >
         <div>
           <Greeting />
@@ -118,7 +118,7 @@ export function Hero({ hasPhoto }: { hasPhoto: boolean }) {
           </Beat>
         </div>
 
-        <div>
+        <div className="max-md:max-w-80">
           {hasPhoto ? (
             <Portrait at={AT.photo} buildMs={BUILD_MS} resolveMs={RESOLVE_MS} />
           ) : (
@@ -129,8 +129,7 @@ export function Hero({ hasPhoto }: { hasPhoto: boolean }) {
           <Beat at={AT.run}>
             <p className="mt-3.5 flex items-start gap-2.5 text-[0.8125rem] leading-5 text-pretty">
               <span aria-hidden className="mt-[0.4rem] size-2 shrink-0 rounded-full bg-ok" />
-              Looking for an AI/ML, Data Science, or Forward Deployed Engineering internship in
-              Mumbai
+              Final-year B.Tech student, Mumbai
             </p>
           </Beat>
         </div>
