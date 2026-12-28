@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Project } from "@/lib/projects";
+import { useSceneStatus } from "./scene";
 import { useStory } from "./story-provider";
 
 /** Steps from 0 (idle) to `last`, one beat at a time. `initial` = `last` starts finished. With motion off, play() lands on the end state. */
@@ -377,6 +378,7 @@ const SCENARIOS = [
 ];
 
 function ScenarioFan() {
+  const status = useSceneStatus();
   return (
     <DemoBox title="SCENARIO FAN" note="illustrative schematic · not live market data">
       <svg
@@ -396,9 +398,12 @@ function ScenarioFan() {
               className={stroke}
               strokeWidth="1.5"
               initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
+              animate={{ pathLength: status === "pending" ? 0 : 1 }}
+              transition={{
+                duration: status === "playing" ? 0.7 : 0,
+                delay: status === "playing" ? 1 : 0,
+                ease: "easeOut",
+              }}
             />
             <text x="270" y={y} dominantBaseline="central" fontSize="11" className={fill}>
               {name}

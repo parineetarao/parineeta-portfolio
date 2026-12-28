@@ -176,6 +176,29 @@ section[tabindex="-1"]:focus {
     beat-pulse 700ms ease-in-out calc(var(--at, 0ms) + 700ms) 1;
 }
 
+[data-motion="on"] [data-scene="playing"] [data-beat="draw"] {
+  animation-name: beat-draw;
+  animation-duration: 600ms;
+}
+[data-motion="on"] [data-scene="playing"] [data-beat="grow"] {
+  animation-name: beat-grow;
+  animation-duration: 500ms;
+  animation-timing-function: linear;
+}
+
+@keyframes beat-draw {
+  from {
+    clip-path: inset(-50% 100% -50% 0);
+  }
+  to {
+    clip-path: inset(-50% 0 -50% 0);
+  }
+}
+@keyframes beat-grow {
+  from {
+    scale: 1 0;
+  }
+}
 @keyframes beat-rise {
   from {
     opacity: 0;
@@ -206,6 +229,38 @@ section[tabindex="-1"]:focus {
   50% {
     scale: 1.05;
   }
+}
+
+/* About tiles rest at a slight tilt, then lean further and show their second line. */
+.tile {
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate 300ms ease-out,
+    border-color 200ms;
+}
+.tile-more {
+  transition: opacity 250ms;
+}
+.tile:is(:hover, :focus) {
+  border-color: var(--color-line-strong);
+}
+[data-motion="on"] {
+  & .tile:is(:hover, :focus) {
+    rotate: calc(var(--tilt, 0deg) * 2.4);
+  }
+  & .tile:not(:hover, :focus) .tile-more {
+    opacity: 0;
+  }
+}
+[data-motion="off"] .tile-hint,
+html:not([data-motion]) .tile-hint,
+.tile:is(:hover, :focus) .tile-hint {
+  visibility: hidden;
+}
+
+/* Projects behind "See all". Shown when the button that reveals them cannot work. */
+html[data-motion]:not([data-noapp]) [data-collapsed] {
+  display: none;
 }
 
 /* Hero loading line: shown until the name starts to write in. */

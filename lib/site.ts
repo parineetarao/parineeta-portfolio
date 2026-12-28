@@ -3,6 +3,9 @@ export type Chapter = { id: string; label: string };
 /** The page in order. Drives the progress menu, the "Next chapter" control and the n key. */
 export const CHAPTERS: Chapter[] = [
   { id: "intro", label: "Intro" },
+  { id: "about", label: "About me" },
+  { id: "work", label: "Selected work" },
+  { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];
 

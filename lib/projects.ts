@@ -6,6 +6,8 @@ export type Project = {
   id: string;
   name: string;
   status: Status;
+  /** Featured projects show first; the rest sit behind "See all". */
+  featured: boolean;
   stack: string[];
   problem: string;
   approach: { human: string; engineer: string };
@@ -32,7 +34,15 @@ export type ToolGroup = {
 
 export const projects = data.projects as Project[];
 export const toolkit: ToolGroup[] = data.toolkit;
-export const experience = data.experience;
+
+/** An empty `whyAI` shows a marked placeholder tile. */
+export const about = data.about;
+export const journey = data.journey;
+export const howIWork = data.howIWork;
+/** A line with empty `text` shows a marked placeholder. */
+export const rightNow = data.rightNow;
+/** A polaroid with an empty `photo` (a path under /public) shows an illustration instead. */
+export const offTheClock = data.offTheClock;
 
 export const isReady = (link: { url: string }) => link.url.startsWith("http");
 

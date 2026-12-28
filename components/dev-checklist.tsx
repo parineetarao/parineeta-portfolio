@@ -1,9 +1,14 @@
-import { projects, questions } from "@/lib/projects";
+import { about, offTheClock, projects, questions, rightNow } from "@/lib/projects";
 import { GITHUB_URL } from "@/lib/site";
 
 /** Rendered by page.tsx in development only. Lists gaps in data/portfolio.json. */
 export function DevChecklist() {
   const gaps = [
+    ...(about.whyAI ? [] : ['About me: "Why I got into AI" is a placeholder']),
+    ...rightNow.filter((r) => !r.text).map((r) => `Right now: "${r.label}" is a placeholder`),
+    ...offTheClock.polaroids
+      .filter((p) => !p.photo)
+      .map((p) => `Off the clock: the "${p.caption}" polaroid needs a real photo`),
     ...projects.flatMap((p) => [
       ...(p.eval === null ? [`${p.name}: eval shows "Not documented here yet."`] : []),
       ...(p.limits === null ? [`${p.name}: known limits show "Not documented here yet."`] : []),

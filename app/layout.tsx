@@ -18,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#090b0c" };
 const motionScript = `(function(){var m;try{m=localStorage.getItem("motion")}catch(e){}
 if(m!=="on"&&m!=="off")m=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on";
 document.documentElement.dataset.motion=m;
-setTimeout(function(){var d=document.documentElement.dataset;if(d.ready===undefined)d.motion="off"},6000)})()`;
+setTimeout(function(){var d=document.documentElement.dataset;if(d.ready===undefined){d.motion="off";d.noapp=""}},6000)})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

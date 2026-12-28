@@ -8,6 +8,7 @@ import {
   useState,
   type CSSProperties,
   type ElementType,
+  type HTMLAttributes,
   type ReactNode,
 } from "react";
 import { chapterIndex } from "@/lib/site";
@@ -21,6 +22,7 @@ export function Scene({
   chapter,
   ms,
   hold = ms,
+  line = 0.88,
   as: Tag = "div",
   children,
   ...rest
@@ -28,11 +30,10 @@ export function Scene({
   chapter: string;
   ms: number;
   hold?: number;
+  /** Starts when the scene's top passes this fraction of the viewport height. */
+  line?: number;
   as?: ElementType;
-  children: ReactNode;
-  className?: string;
-  id?: string;
-}) {
+} & HTMLAttributes<HTMLElement>) {
   const { register } = useStory();
   const ref = useRef<HTMLElement>(null);
   const [status, setStatus] = useState<SceneStatus>("pending");
@@ -44,11 +45,12 @@ export function Scene({
         chapter: chapterIndex(chapter),
         ms,
         hold,
+        line,
         set: setStatus,
         status: "pending",
         startedAt: -Infinity,
       }),
-    [chapter, hold, ms, register],
+    [chapter, hold, line, ms, register],
   );
 
   return (
@@ -70,12 +72,9 @@ export function Beat({
   ...rest
 }: {
   at?: number;
-  enter?: "rise" | "fade" | "drop" | "land" | "pulse" | "draw";
+  enter?: "rise" | "fade" | "drop" | "land" | "pulse" | "draw" | "grow";
   as?: ElementType;
-  style?: CSSProperties;
-  children?: ReactNode;
-  className?: string;
-}) {
+} & HTMLAttributes<HTMLElement>) {
   return (
     <Tag data-beat={enter} style={{ "--at": `${at}ms`, ...style } as CSSProperties} {...rest}>
       {children}

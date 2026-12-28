@@ -1,9 +1,41 @@
 {
+  "about": {
+    "intro": "I'm in the final year of an AI & Data Science degree. I like coffee, fintech and meeting new people, ideally at the same table.",
+    "whyAI": "",
+    "tiles": [
+      {
+        "id": "city",
+        "title": "Based in Mumbai",
+        "more": "Looking for a role here too."
+      },
+      {
+        "id": "degree",
+        "title": "Graduating 2027",
+        "more": "B.Tech in AI & Data Science, K.J. Somaiya Institute of Technology."
+      },
+      {
+        "id": "role",
+        "title": "Looking for AI / FDE",
+        "more": "An AI/ML, Data Science, or Forward Deployed Engineering internship."
+      },
+      {
+        "id": "coffee",
+        "title": "Runs on coffee",
+        "more": "Press c on this page for a refill."
+      },
+      {
+        "id": "people",
+        "title": "Will talk to strangers",
+        "more": "Travelling, communicating, meeting new people. It's basically one hobby."
+      }
+    ]
+  },
   "projects": [
     {
       "id": "tariff-stress-tester",
       "name": "Tariff Stress Tester",
       "status": "in_service",
+      "featured": true,
       "stack": [
         "Monte Carlo",
         "FastAPI",
@@ -29,9 +61,35 @@
       ]
     },
     {
+      "id": "stratum",
+      "name": "Stratum",
+      "status": "in_service",
+      "featured": true,
+      "stack": [
+        "Postgres",
+        "CSV/Excel",
+        "Automated Analytics Pipeline"
+      ],
+      "problem": "Getting from raw tables to a usable dashboard takes many manual steps.",
+      "approach": {
+        "human": "Give it a database or spreadsheet. It works out the structure and builds KPIs and dashboards, with a person approving along the way.",
+        "engineer": "Schema discovery, profiling, warehouse shaping, KPIs, dashboards, and AI insights, with a human-in-the-loop approval step."
+      },
+      "result": "Takes a Postgres database, CSV, or Excel file through to dashboards and AI insights.",
+      "eval": null,
+      "limits": "Automated relationship inference needs human review on ambiguous keys or inconsistent column names.",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://stratum-tau-brown.vercel.app/"
+        }
+      ]
+    },
+    {
       "id": "agentprobe",
       "name": "AgentProbe",
       "status": "in_service",
+      "featured": true,
       "stack": [
         "LangGraph",
         "LangChain",
@@ -77,6 +135,7 @@
       "id": "earninglens",
       "name": "EarningLens",
       "status": "in_service",
+      "featured": false,
       "stack": [
         "FinBERT",
         "RAG",
@@ -103,33 +162,10 @@
       ]
     },
     {
-      "id": "stratum",
-      "name": "Stratum",
-      "status": "in_service",
-      "stack": [
-        "Postgres",
-        "CSV/Excel",
-        "Automated Analytics Pipeline"
-      ],
-      "problem": "Getting from raw tables to a usable dashboard takes many manual steps.",
-      "approach": {
-        "human": "Give it a database or spreadsheet. It works out the structure and builds KPIs and dashboards, with a person approving along the way.",
-        "engineer": "Schema discovery, profiling, warehouse shaping, KPIs, dashboards, and AI insights, with a human-in-the-loop approval step."
-      },
-      "result": "Takes a Postgres database, CSV, or Excel file through to dashboards and AI insights.",
-      "eval": null,
-      "limits": "Automated relationship inference needs human review on ambiguous keys or inconsistent column names.",
-      "links": [
-        {
-          "label": "Live",
-          "url": "https://stratum-tau-brown.vercel.app/"
-        }
-      ]
-    },
-    {
       "id": "meridian",
       "name": "MERIDIAN",
       "status": "in_service",
+      "featured": false,
       "stack": [
         "Multi-agent AI",
         "WebSockets",
@@ -158,6 +194,7 @@
       "id": "suvidha-ai",
       "name": "SuvidhaAI",
       "status": "partial",
+      "featured": false,
       "stack": [
         "Voice-first UI",
         "Civic AI",
@@ -186,6 +223,7 @@
       "id": "llm-privacy-guardrail",
       "name": "LLM Privacy Guardrail",
       "status": "not_deployed",
+      "featured": false,
       "stack": [
         "Qwen2.5-1.5B",
         "QLoRA",
@@ -212,6 +250,7 @@
       "id": "cricket-nifty",
       "name": "Cricket vs. Nifty 50 Event Study",
       "status": "research",
+      "featured": false,
       "stack": [
         "Event study"
       ],
@@ -234,6 +273,7 @@
       "id": "state-capex",
       "name": "State CapEx Underspending Study",
       "status": "research",
+      "featured": false,
       "stack": [
         "Regression",
         "State finance"
@@ -252,6 +292,57 @@
           "url": "https://github.com/parineetarao"
         }
       ]
+    }
+  ],
+  "journey": [
+    {
+      "kind": "College",
+      "title": "B.Tech in AI & Data Science",
+      "place": "K.J. Somaiya Institute of Technology",
+      "dates": "Aug 2023 – May 2027",
+      "text": "Where it started. Final year now."
+    },
+    {
+      "kind": "Win",
+      "title": "KJSIT Campus Hackathon 2025",
+      "place": "",
+      "dates": "2025",
+      "text": "Won it, which qualified me for Smart India Hackathon 2025."
+    },
+    {
+      "kind": "Semi-final",
+      "title": "EY Techathon 6.0",
+      "place": "",
+      "dates": "2025",
+      "text": "Made it to the semi-final."
+    },
+    {
+      "kind": "Internship",
+      "title": "AI Testing Intern",
+      "place": "ClarityLeap (Remote)",
+      "dates": "Jan 2026 – Mar 2026",
+      "text": "Evaluated AI model outputs across 10+ open-source repositories and documented reproducible failures via GitHub Issues across 3 testing cycles."
+    },
+    {
+      "kind": "Internship",
+      "title": "AI Development Intern",
+      "place": "Green Earth Engineers & Consultants (Mumbai)",
+      "dates": "Jun 2026 – Aug 2026",
+      "text": "Built an AI-powered quotation system in Python across 4 workflow stages, integrated the Postmark email API, and tested it end-to-end on 20 client enquiries."
+    }
+  ],
+  "howIWork": [
+    {
+      "front": "I test what I build",
+      "back": "If I made it, I've already tried to break it."
+    },
+    {
+      "front": "I say what's broken",
+      "back": "Better to hear it from me than from production."
+    },
+    {
+      "front": "I ship it",
+      "back": "Live and imperfect beats perfect and private."
     }
   ],
   "toolkit": [
@@ -443,22 +534,45 @@
       "showLiveCount": true
     }
   ],
-  "experience": [
+  "rightNow": [
     {
-      "company": "Green Earth Engineers & Consultants",
-      "role": "AI Development Intern",
-      "location": "Mumbai",
-      "dates": "Jun 2026 – Aug 2026",
-      "summary": "Built an AI-powered quotation system in Python across 4 workflow stages, integrated the Postmark email API, and tested it end-to-end on 20 client enquiries."
+      "label": "Learning",
+      "text": ""
     },
     {
-      "company": "ClarityLeap",
-      "role": "AI Testing Intern",
-      "location": "Remote",
-      "dates": "Jan 2026 – Mar 2026",
-      "summary": "Evaluated AI model outputs across 10+ open-source repositories and documented reproducible failures via GitHub Issues across 3 testing cycles."
+      "label": "Curious about",
+      "text": ""
+    },
+    {
+      "label": "Currently exploring",
+      "text": "fintech"
     }
   ],
+  "offTheClock": {
+    "polaroids": [
+      {
+        "id": "coffee",
+        "caption": "coffee",
+        "photo": ""
+      },
+      {
+        "id": "travelling",
+        "caption": "travelling",
+        "photo": ""
+      },
+      {
+        "id": "designing",
+        "caption": "designing",
+        "photo": ""
+      }
+    ],
+    "stickers": [
+      "fintech",
+      "communicating",
+      "meeting new people",
+      "building things"
+    ]
+  },
   "interests": [
     "coffee",
     "fintech",

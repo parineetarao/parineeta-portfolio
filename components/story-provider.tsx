@@ -31,6 +31,8 @@ export type SceneHandle = {
   ms: number;
   /** How long the next scene waits if it comes into view at the same time. */
   hold: number;
+  /** Fraction of the viewport height its top has to pass. */
+  line: number;
   set: (status: SceneStatus) => void;
   status: SceneStatus;
   startedAt: number;
@@ -115,6 +117,8 @@ function createDirector() {
     if (!readMotion()) return;
     const now = performance.now();
     let ready = 0;
+    // At the end of the page nothing can scroll any higher.
+    const atEnd = scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
 
     for (const scene of ordered) {
       if (!scene.el.offsetParent) continue; // behind "See all"
@@ -122,7 +126,8 @@ function createDirector() {
       const past = bottom < TOP_EDGE && (flight === null || scene.chapter < flight);
       if (scene.status !== "pending") {
         if (scene.status === "playing" && past) change(scene, "done");
-        else ready = Math.max(ready, scene.startedAt + scene.hold);
+        // Only what is still on screen can hold up the next scene.
+        if (!past) ready = Math.max(ready, scene.startedAt + scene.hold);
         continue;
       }
       if (past) {
@@ -130,7 +135,7 @@ function createDirector() {
         continue;
       }
       if (flight !== null) continue;
-      if (top > innerHeight * 0.88) break;
+      if (top > innerHeight * (atEnd ? 1 : scene.line)) break;
       if (ready > now) {
         wake = setTimeout(tick, ready - now);
         break;
@@ -169,8 +174,11 @@ function createDirector() {
       };
     },
     finish(match: (scene: SceneHandle) => boolean = () => true) {
-      for (const scene of scenes)
-        if (match(scene) && scene.status !== "done") change(scene, "done");
+      for (const scene of scenes) {
+        if (!match(scene)) continue;
+        scene.startedAt = -Infinity;
+        if (scene.status !== "done") change(scene, "done");
+      }
     },
     reset(match: (scene: SceneHandle) => boolean = () => true) {
       for (const scene of scenes) {
@@ -314,7 +322,11 @@ export function StoryProvider({ children }: { children: ReactNode }) {
         scrollToChapter(0);
       },
       showAll,
-      setShowAll,
+      setShowAll: (show) => {
+        // Cards behind "See all" always get their entrance, even after a skip.
+        if (show && readMotion()) director.reset((scene) => !scene.el.offsetParent);
+        setShowAll(show);
+      },
       showCard: (id) => {
         // flushSync: the card must be laid out before it can be scrolled to.
         flushSync(() => setShowAll(true));
