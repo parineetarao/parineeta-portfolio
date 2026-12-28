@@ -2,10 +2,10 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
-import { useRun } from "./run-provider";
+import { useStory } from "./story-provider";
 
 export function Toaster() {
-  const { toast, dismissToast, motionOn } = useRun();
+  const { toast, dismissToast, motionOn } = useStory();
 
   useEffect(() => {
     if (!toast) return;

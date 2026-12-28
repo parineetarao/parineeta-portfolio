@@ -1,4 +1,4 @@
-import data from "@/data/projects.json";
+import data from "@/data/portfolio.json";
 
 export type Status = "in_service" | "partial" | "research" | "not_deployed";
 
@@ -21,8 +21,6 @@ export type Project = {
   };
 };
 
-export type Observation = { value: string; label: string; source: string };
-
 export type ToolGroup = {
   title: string;
   icon: string;
@@ -35,7 +33,6 @@ export type ToolGroup = {
 export const projects = data.projects as Project[];
 export const toolkit: ToolGroup[] = data.toolkit;
 export const experience = data.experience;
-export const achievements = data.achievements;
 
 export const isReady = (link: { url: string }) => link.url.startsWith("http");
 
@@ -55,15 +52,6 @@ export const questions: {
   todo?: string;
 }[] = data.questions;
 
-export type ProjectFilter = { status: Status } | { label: string; ids: string[] };
-
-export const matchesFilter = (project: Project, filter: ProjectFilter | null) =>
-  !filter ||
-  ("status" in filter ? project.status === filter.status : filter.ids.includes(project.id));
-
-export const observations: Observation[] = data.observations;
-
-/** In filter-bar order. */
 export const STATUSES: Record<Status, { label: string; dot: string; badge: string }> = {
   in_service: {
     label: "In service",

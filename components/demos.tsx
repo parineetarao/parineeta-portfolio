@@ -3,11 +3,11 @@
 import { motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Project } from "@/lib/projects";
-import { useRun } from "./run-provider";
+import { useStory } from "./story-provider";
 
 /** Steps from 0 (idle) to `last`, one beat at a time. `initial` = `last` starts finished. With motion off, play() lands on the end state. */
 function usePlayback(last: number, initial = 0) {
-  const { motionOn } = useRun();
+  const { motionOn } = useStory();
   const [step, setStep] = useState(initial);
   const [playing, setPlaying] = useState(false);
 
@@ -161,7 +161,7 @@ function Diagram({
   label: string;
   className: string;
 }) {
-  const { motionOn } = useRun();
+  const { motionOn } = useStory();
   return (
     <svg
       role="img"

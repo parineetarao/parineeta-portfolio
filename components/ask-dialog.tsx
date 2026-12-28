@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { AskPanel } from "./ask-panel";
-import { useRun } from "./run-provider";
+import { useStory } from "./story-provider";
 
 export function AskDialog() {
-  const { askOpen, setAskOpen } = useRun();
+  const { askOpen, setAskOpen } = useStory();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

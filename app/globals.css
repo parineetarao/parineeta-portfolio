@@ -9,6 +9,7 @@
   --color-muted: #949ea8;
   --color-faint: #646e78;
   --color-accent: #2dd4bf;
+  --color-lilac: #c4b5fd;
   --color-ok: #4ade80;
   --color-partial: #fbbf24;
   --color-research: #94a3b8;
@@ -33,13 +34,13 @@ body {
   outline-offset: 3px;
 }
 
-/* Sections receive focus only from script, after a stage jump. */
+/* Sections receive focus only from script, after a chapter jump. */
 section[tabindex="-1"]:focus {
   outline: none;
 }
 
-@utility stage {
-  /* Clears the mobile trace strip, or the desktop top bar. */
+@utility chapter {
+  /* Clears the mobile progress strip, or the desktop top bar. */
   scroll-margin-top: 3rem;
   @variant lg {
     scroll-margin-top: 3.75rem;
@@ -145,42 +146,99 @@ section[tabindex="-1"]:focus {
 }
 
 /*
- * The run hides content only when the inline script in layout.tsx has set data-motion="on".
- * Without JavaScript, or with motion off, every stage shows its final state.
+ * Story entrances. Content is hidden only when the inline script in layout.tsx has set
+ * data-motion="on". Without JavaScript, or with motion off, everything shows its final state.
+ * Movement uses the individual translate/scale properties, so a resting tilt set with `rotate`
+ * is never disturbed.
  */
-[data-motion="on"] [data-status="pending"] [data-item],
-[data-motion="on"] [data-status="running"] [data-item] {
+[data-motion="on"] [data-scene="pending"] [data-beat] {
   opacity: 0;
   pointer-events: none;
 }
-[data-motion="on"] [data-status="revealing"] [data-item] {
-  animation: rise 400ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+[data-motion="on"] [data-scene="playing"] [data-beat] {
+  animation: beat-rise 480ms cubic-bezier(0.22, 0.8, 0.3, 1) var(--at, 0ms) backwards;
 }
-[data-motion="on"] [data-status="revealing"] [data-tick] {
-  animation-name: tick;
-  animation-duration: 180ms;
+[data-motion="on"] [data-scene="playing"] [data-beat="fade"] {
+  animation-name: beat-fade;
+  animation-duration: 700ms;
 }
+[data-motion="on"] [data-scene="playing"] [data-beat="drop"] {
+  animation-name: beat-drop;
+  animation-duration: 560ms;
+}
+[data-motion="on"] [data-scene="playing"] [data-beat="land"] {
+  animation-name: beat-land;
+  animation-duration: 520ms;
+}
+[data-motion="on"] [data-scene="playing"] [data-beat="pulse"] {
+  animation:
+    beat-rise 420ms cubic-bezier(0.22, 0.8, 0.3, 1) var(--at, 0ms) backwards,
+    beat-pulse 700ms ease-in-out calc(var(--at, 0ms) + 700ms) 1;
+}
+
+@keyframes beat-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes beat-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes beat-drop {
+  from {
+    opacity: 0;
+    translate: 0 -28px;
+    rotate: 0deg;
+  }
+}
+@keyframes beat-land {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
+    scale: 1.08;
+    rotate: 0deg;
+  }
+}
+@keyframes beat-pulse {
+  50% {
+    scale: 1.05;
+  }
+}
+
+/* Hero loading line: shown until the name starts to write in. */
+[data-scene="playing"] .loading {
+  animation: beat-vanish 120ms 480ms forwards;
+}
+[data-scene="done"] .loading {
+  display: none;
+}
+@keyframes beat-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Takes no space, so a moving cursor never re-wraps the line. */
+.cursor-anchor {
+  position: relative;
+}
+.cursor-anchor .cursor-block {
+  position: absolute;
+  bottom: 0.08em;
+  left: 0;
+  width: 0.45em;
+  max-width: 0.6rem;
+}
+
 [data-motion="on"] .untyped {
   opacity: 0;
 }
 [data-motion="on"] .static-only,
 html:not([data-motion="on"]) .motion-only {
   display: none;
-}
-
-@keyframes tick {
-  from {
-    opacity: 0;
-  }
-}
-
-.spinner {
-  animation: spin 700ms linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(1turn);
-  }
 }
 
 [data-motion="off"] [data-draw] {
@@ -192,7 +250,7 @@ html:not([data-motion="on"]) .motion-only {
   }
 }
 @media print {
-  [data-item],
+  [data-beat],
   .untyped {
     opacity: 1 !important;
   }

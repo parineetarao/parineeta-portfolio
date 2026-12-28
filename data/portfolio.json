@@ -4,7 +4,11 @@
       "id": "tariff-stress-tester",
       "name": "Tariff Stress Tester",
       "status": "in_service",
-      "stack": ["Monte Carlo", "FastAPI", "Live market data"],
+      "stack": [
+        "Monte Carlo",
+        "FastAPI",
+        "Live market data"
+      ],
       "problem": "A tariff change can move many assets at once, and a single forecast hides the range of outcomes.",
       "approach": {
         "human": "Simulates thousands of possible market outcomes under three US tariff scenarios, then explains the result in plain English.",
@@ -14,15 +18,27 @@
       "eval": null,
       "limits": "Past correlations may not hold in a shock. Scenarios are assumptions, not forecasts.",
       "links": [
-        { "label": "Live", "url": "https://tariff-stress-tester.vercel.app" },
-        { "label": "API docs", "url": "https://tariff-stress-tester.onrender.com/docs" }
+        {
+          "label": "Live",
+          "url": "https://tariff-stress-tester.vercel.app"
+        },
+        {
+          "label": "API docs",
+          "url": "https://tariff-stress-tester.onrender.com/docs"
+        }
       ]
     },
     {
       "id": "agentprobe",
       "name": "AgentProbe",
       "status": "in_service",
-      "stack": ["LangGraph", "LangChain", "FastAPI", "SQLite", "Langfuse"],
+      "stack": [
+        "LangGraph",
+        "LangChain",
+        "FastAPI",
+        "SQLite",
+        "Langfuse"
+      ],
       "problem": "Support agents can be talked into unsafe behaviour by adversarial messages.",
       "approach": {
         "human": "Attacks brokerage and e-commerce support agents on purpose, then checks whether they still help genuine customers.",
@@ -32,13 +48,27 @@
       "eval": "Benign task success stayed at 100%.",
       "limits": "Reflects tested attack scenarios and domains. Unseen jailbreaks require continuous testing.",
       "links": [
-        { "label": "Live", "url": "https://agentprobe-eight.vercel.app/" },
-        { "label": "GitHub", "url": "https://github.com/parineetarao/agentprobe" }
+        {
+          "label": "Live",
+          "url": "https://agentprobe-eight.vercel.app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/agentprobe"
+        }
       ],
       "metrics": {
         "attackSuccess": [
-          { "domain": "Brokerage ASR", "before": 22.7, "after": 0 },
-          { "domain": "E-commerce ASR", "before": 30.0, "after": 0 }
+          {
+            "domain": "Brokerage ASR",
+            "before": 22.7,
+            "after": 0
+          },
+          {
+            "domain": "E-commerce ASR",
+            "before": 30.0,
+            "after": 0
+          }
         ],
         "benignTaskSuccess": 100
       }
@@ -47,7 +77,12 @@
       "id": "earninglens",
       "name": "EarningLens",
       "status": "in_service",
-      "stack": ["FinBERT", "RAG", "Firebase Firestore", "FastAPI"],
+      "stack": [
+        "FinBERT",
+        "RAG",
+        "Firebase Firestore",
+        "FastAPI"
+      ],
       "problem": "Tone shifts across companies and quarters are hard to track by reading earnings calls one at a time.",
       "approach": {
         "human": "Tracks how tone and themes change across earnings calls, and answers questions about them.",
@@ -57,15 +92,25 @@
       "eval": null,
       "limits": "Sentence-level tone misses broader paragraph sarcasm, hedging, and management context.",
       "links": [
-        { "label": "Live", "url": "https://earning-lens.vercel.app/" },
-        { "label": "GitHub", "url": "https://github.com/parineetarao/earning-lens" }
+        {
+          "label": "Live",
+          "url": "https://earning-lens.vercel.app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/earning-lens"
+        }
       ]
     },
     {
       "id": "stratum",
       "name": "Stratum",
       "status": "in_service",
-      "stack": ["Postgres", "CSV/Excel", "Automated Analytics Pipeline"],
+      "stack": [
+        "Postgres",
+        "CSV/Excel",
+        "Automated Analytics Pipeline"
+      ],
       "problem": "Getting from raw tables to a usable dashboard takes many manual steps.",
       "approach": {
         "human": "Give it a database or spreadsheet. It works out the structure and builds KPIs and dashboards, with a person approving along the way.",
@@ -74,13 +119,22 @@
       "result": "Takes a Postgres database, CSV, or Excel file through to dashboards and AI insights.",
       "eval": null,
       "limits": "Automated relationship inference needs human review on ambiguous keys or inconsistent column names.",
-      "links": [{ "label": "Live", "url": "https://stratum-tau-brown.vercel.app/" }]
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://stratum-tau-brown.vercel.app/"
+        }
+      ]
     },
     {
       "id": "meridian",
       "name": "MERIDIAN",
       "status": "in_service",
-      "stack": ["Multi-agent AI", "WebSockets", "3D Globe"],
+      "stack": [
+        "Multi-agent AI",
+        "WebSockets",
+        "3D Globe"
+      ],
       "problem": "Geopolitical risk has many moving parts that are hard to weigh together.",
       "approach": {
         "human": "Four specialist AI agents work at the same time, and a coordinator combines what they find.",
@@ -90,15 +144,25 @@
       "eval": null,
       "limits": null,
       "links": [
-        { "label": "Live", "url": "https://meridian-intelligence-eight.vercel.app/" },
-        { "label": "GitHub", "url": "https://github.com/parineetarao/meridian-intelligence" }
+        {
+          "label": "Live",
+          "url": "https://meridian-intelligence-eight.vercel.app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/meridian-intelligence"
+        }
       ]
     },
     {
       "id": "suvidha-ai",
       "name": "SuvidhaAI",
       "status": "partial",
-      "stack": ["Voice-first UI", "Civic AI", "Simple/Detailed modes"],
+      "stack": [
+        "Voice-first UI",
+        "Civic AI",
+        "Simple/Detailed modes"
+      ],
       "problem": "Indian government welfare schemes can be hard to find and understand.",
       "approach": {
         "human": "A guide you can talk to, with a simple explanation or a detailed one.",
@@ -108,15 +172,27 @@
       "eval": null,
       "limits": "The live link is the frontend only until the backend is deployed.",
       "links": [
-        { "label": "Live frontend", "url": "https://suvidha-ai-two.vercel.app/" },
-        { "label": "GitHub", "url": "https://github.com/parineetarao/suvidha-ai" }
+        {
+          "label": "Live frontend",
+          "url": "https://suvidha-ai-two.vercel.app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/suvidha-ai"
+        }
       ]
     },
     {
       "id": "llm-privacy-guardrail",
       "name": "LLM Privacy Guardrail",
       "status": "not_deployed",
-      "stack": ["Qwen2.5-1.5B", "QLoRA", "PyTorch", "n8n", "Docker"],
+      "stack": [
+        "Qwen2.5-1.5B",
+        "QLoRA",
+        "PyTorch",
+        "n8n",
+        "Docker"
+      ],
       "problem": "Text sent to an LLM can contain Indian personal data (PII).",
       "approach": {
         "human": "A small model that spots and masks Indian personal data, with a router that decides how to handle each query.",
@@ -125,13 +201,20 @@
       "result": "Detects and masks 8 sensitive-data categories.",
       "eval": "92% accuracy across 1,700+ scenarios.",
       "limits": "Not deployed publicly yet (repo only).",
-      "links": [{ "label": "GitHub", "url": "https://github.com/parineetarao/pii-guardrail" }]
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/pii-guardrail"
+        }
+      ]
     },
     {
       "id": "cricket-nifty",
       "name": "Cricket vs. Nifty 50 Event Study",
       "status": "research",
-      "stack": ["Event study"],
+      "stack": [
+        "Event study"
+      ],
       "problem": "Do cricket results move the Nifty 50?",
       "approach": {
         "human": "Looked at how the Nifty 50 moved around 406 matches from 2010 to 2025.",
@@ -140,13 +223,21 @@
       "result": "Losses showed no significant reaction. T20I match days showed +0.25%.",
       "eval": "Losses: p = 0.929. T20I match days: p = 0.048.",
       "limits": "The T20I result is an exploratory subgroup test, not tradable alpha.",
-      "links": [{ "label": "GitHub profile", "url": "https://github.com/parineetarao" }]
+      "links": [
+        {
+          "label": "GitHub profile",
+          "url": "https://github.com/parineetarao"
+        }
+      ]
     },
     {
       "id": "state-capex",
       "name": "State CapEx Underspending Study",
       "status": "research",
-      "stack": ["Regression", "State finance"],
+      "stack": [
+        "Regression",
+        "State finance"
+      ],
       "problem": "How much do states underspend on capital expenditure, and how widely does it vary?",
       "approach": {
         "human": "Compared capital spending gaps across Indian states and tested for a pattern.",
@@ -155,85 +246,200 @@
       "result": "Wide dispersion: Manipur -49%, Himachal Pradesh +3%, Karnataka +6%.",
       "eval": "The regression returned a genuine null result.",
       "limits": null,
-      "links": [{ "label": "GitHub profile", "url": "https://github.com/parineetarao" }]
+      "links": [
+        {
+          "label": "GitHub profile",
+          "url": "https://github.com/parineetarao"
+        }
+      ]
     }
-  ],
-  "observations": [
-    { "value": "65,000+", "label": "earnings-call sentences", "source": "EarningLens" },
-    { "value": "40", "label": "NSE-listed companies (8 sectors, 8 qtrs)", "source": "EarningLens" },
-    {
-      "value": "10,000",
-      "label": "correlated Monte Carlo paths",
-      "source": "Tariff Stress Tester"
-    },
-    { "value": "0%", "label": "ASR after hardening (from 22.7% & 30%)", "source": "AgentProbe" },
-    { "value": "100%", "label": "benign task success preserved", "source": "AgentProbe" },
-    {
-      "value": "92%",
-      "label": "accuracy on Indian PII scenarios",
-      "source": "LLM Privacy Guardrail"
-    },
-    { "value": "406", "label": "matches · losses p = 0.929 (null)", "source": "Cricket vs Nifty" },
-    { "value": "-49% / +3%", "label": "Manipur vs Himachal CapEx", "source": "State CapEx Study" }
   ],
   "toolkit": [
     {
       "title": "AI Agents & Evaluation",
       "icon": "agent",
       "tools": [
-        { "name": "LangGraph", "projects": ["agentprobe"] },
-        { "name": "LangChain", "projects": ["agentprobe"] },
-        { "name": "Langfuse", "projects": ["agentprobe"] },
-        { "name": "RAG", "projects": ["earninglens"] },
-        { "name": "OpenAI / Gemini / Anthropic APIs", "projects": [] }
+        {
+          "name": "LangGraph",
+          "projects": [
+            "agentprobe"
+          ]
+        },
+        {
+          "name": "LangChain",
+          "projects": [
+            "agentprobe"
+          ]
+        },
+        {
+          "name": "Langfuse",
+          "projects": [
+            "agentprobe"
+          ]
+        },
+        {
+          "name": "RAG",
+          "projects": [
+            "earninglens"
+          ]
+        },
+        {
+          "name": "OpenAI / Gemini / Anthropic APIs",
+          "projects": []
+        }
       ],
-      "usedIn": ["agentprobe", "earninglens", "meridian"]
+      "usedIn": [
+        "agentprobe",
+        "earninglens",
+        "meridian"
+      ]
     },
     {
       "title": "ML & Fine-Tuning",
       "icon": "chip",
       "tools": [
-        { "name": "PyTorch", "projects": ["llm-privacy-guardrail"] },
-        { "name": "QLoRA", "projects": ["llm-privacy-guardrail"] },
-        { "name": "Hugging Face", "projects": [] },
-        { "name": "FinBERT", "projects": ["earninglens"] },
-        { "name": "scikit-learn", "projects": [] },
-        { "name": "TensorFlow", "projects": [] }
+        {
+          "name": "PyTorch",
+          "projects": [
+            "llm-privacy-guardrail"
+          ]
+        },
+        {
+          "name": "QLoRA",
+          "projects": [
+            "llm-privacy-guardrail"
+          ]
+        },
+        {
+          "name": "Hugging Face",
+          "projects": []
+        },
+        {
+          "name": "FinBERT",
+          "projects": [
+            "earninglens"
+          ]
+        },
+        {
+          "name": "scikit-learn",
+          "projects": []
+        },
+        {
+          "name": "TensorFlow",
+          "projects": []
+        }
       ],
-      "usedIn": ["llm-privacy-guardrail", "earninglens"]
+      "usedIn": [
+        "llm-privacy-guardrail",
+        "earninglens"
+      ]
     },
     {
       "title": "Backend & Data",
       "icon": "database",
       "tools": [
-        { "name": "Python", "projects": [] },
-        { "name": "SQL", "projects": [] },
-        { "name": "FastAPI", "projects": ["tariff-stress-tester", "agentprobe", "earninglens"] },
-        { "name": "WebSockets", "projects": ["meridian"] },
-        { "name": "PostgreSQL", "projects": ["stratum"] },
-        { "name": "DuckDB", "projects": [] },
-        { "name": "SQLite", "projects": ["agentprobe"] },
-        { "name": "Firebase Firestore", "projects": ["earninglens"] },
-        { "name": "Pandas", "projects": [] },
-        { "name": "PySpark", "projects": [] }
+        {
+          "name": "Python",
+          "projects": []
+        },
+        {
+          "name": "SQL",
+          "projects": []
+        },
+        {
+          "name": "FastAPI",
+          "projects": [
+            "tariff-stress-tester",
+            "agentprobe",
+            "earninglens"
+          ]
+        },
+        {
+          "name": "WebSockets",
+          "projects": [
+            "meridian"
+          ]
+        },
+        {
+          "name": "PostgreSQL",
+          "projects": [
+            "stratum"
+          ]
+        },
+        {
+          "name": "DuckDB",
+          "projects": []
+        },
+        {
+          "name": "SQLite",
+          "projects": [
+            "agentprobe"
+          ]
+        },
+        {
+          "name": "Firebase Firestore",
+          "projects": [
+            "earninglens"
+          ]
+        },
+        {
+          "name": "Pandas",
+          "projects": []
+        },
+        {
+          "name": "PySpark",
+          "projects": []
+        }
       ],
-      "usedIn": ["stratum", "tariff-stress-tester"]
+      "usedIn": [
+        "stratum",
+        "tariff-stress-tester"
+      ]
     },
     {
       "title": "Testing, Infra & Shipping",
       "icon": "flask",
       "tools": [
-        { "name": "Docker", "projects": ["llm-privacy-guardrail"] },
-        { "name": "Pytest", "projects": [] },
-        { "name": "n8n", "projects": ["llm-privacy-guardrail"] },
-        { "name": "Git", "projects": [] },
+        {
+          "name": "Docker",
+          "projects": [
+            "llm-privacy-guardrail"
+          ]
+        },
+        {
+          "name": "Pytest",
+          "projects": []
+        },
+        {
+          "name": "n8n",
+          "projects": [
+            "llm-privacy-guardrail"
+          ]
+        },
+        {
+          "name": "Git",
+          "projects": []
+        },
         {
           "name": "Vercel",
-          "projects": ["tariff-stress-tester", "agentprobe", "earninglens", "stratum", "suvidha-ai"]
+          "projects": [
+            "tariff-stress-tester",
+            "agentprobe",
+            "earninglens",
+            "stratum",
+            "suvidha-ai"
+          ]
         },
-        { "name": "Render", "projects": ["tariff-stress-tester"] }
+        {
+          "name": "Render",
+          "projects": [
+            "tariff-stress-tester"
+          ]
+        }
       ],
-      "usedIn": ["agentprobe"],
+      "usedIn": [
+        "agentprobe"
+      ],
       "showLiveCount": true
     }
   ],
@@ -252,10 +458,6 @@
       "dates": "Jan 2026 – Mar 2026",
       "summary": "Evaluated AI model outputs across 10+ open-source repositories and documented reproducible failures via GitHub Issues across 3 testing cycles."
     }
-  ],
-  "achievements": [
-    "Winner, KJSIT Campus Hackathon 2025 (SIH 2025 qualifier)",
-    "Semi-finalist, EY Techathon 6.0 (2025)"
   ],
   "interests": [
     "coffee",
@@ -277,13 +479,18 @@
     {
       "question": "Tell me about a project that failed or gave a null result.",
       "retrieve": "projects[status = research]",
-      "sources": ["State CapEx Underspending Study", "Cricket vs. Nifty 50 Event Study"],
+      "sources": [
+        "State CapEx Underspending Study",
+        "Cricket vs. Nifty 50 Event Study"
+      ],
       "answer": "My State CapEx regression returned a genuine null result, and I reported it as one. In my cricket study, losses showed no significant Nifty 50 reaction (p = 0.929). The T20I result (p = 0.048) is flagged as an exploratory subgroup test, not tradable alpha."
     },
     {
       "question": "How do you evaluate an LLM application?",
       "retrieve": "projects[evals]",
-      "sources": ["AgentProbe"],
+      "sources": [
+        "AgentProbe"
+      ],
       "answer": "I check two things: whether it fails under attack, and whether it still does its job. In AgentProbe, attack success rate dropped from 22.7% to 0% (brokerage) and from 30.0% to 0% (e-commerce), while benign task success stayed at 100%. The limit: that only covers tested attack scenarios and domains."
     },
     {
@@ -313,7 +520,9 @@
     {
       "question": "What are you looking for, and when can you start?",
       "retrieve": "target_role",
-      "sources": ["projects.json"],
+      "sources": [
+        "portfolio.json"
+      ],
       "answer": "An AI/ML, Data Science, or Forward Deployed Engineering internship in Mumbai, for 3–6 months.",
       "todo": "Add your start date to this answer."
     }

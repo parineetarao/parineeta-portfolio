@@ -1,7 +1,7 @@
 import { projects, questions } from "@/lib/projects";
-import { GITHUB_URL } from "@/lib/stages";
+import { GITHUB_URL } from "@/lib/site";
 
-/** Rendered by page.tsx in development only. Lists gaps in data/projects.json. */
+/** Rendered by page.tsx in development only. Lists gaps in data/portfolio.json. */
 export function DevChecklist() {
   const gaps = [
     ...projects.flatMap((p) => [

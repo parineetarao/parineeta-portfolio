@@ -3,15 +3,17 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { interests } from "@/lib/projects";
-import { useRun } from "./run-provider";
+import { useSceneStatus } from "./scene";
+import { useStory } from "./story-provider";
 
 /** "I like" stays put while the word rolls. With motion off or no JS, a plain list shows instead. */
 export function Interests() {
-  const { motionOn } = useRun();
+  const { motionOn } = useStory();
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const paused = hovered || focused;
+  // Starts on the first word once the hero has finished building itself.
+  const paused = useSceneStatus() !== "done" || hovered || focused;
 
   useEffect(() => {
     if (!motionOn || paused) return;

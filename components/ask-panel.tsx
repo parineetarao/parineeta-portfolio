@@ -1,13 +1,30 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { questions } from "@/lib/projects";
-import { useRun } from "./run-provider";
-import { Typed } from "./step";
+import { useStory } from "./story-provider";
 
-/** Used in the verify_claims stage and inside the "/" dialog. */
+function StreamedAnswer({ text, className }: { text: string; className: string }) {
+  const { motionOn } = useStory();
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!motionOn || count >= text.length) return;
+    const timer = setTimeout(() => setCount(count + 3), 24);
+    return () => clearTimeout(timer);
+  }, [count, motionOn, text]);
+
+  const shown = motionOn ? count : text.length;
+  return (
+    <span className={className}>
+      {text.slice(0, shown)}
+      <span className="opacity-0">{text.slice(shown)}</span>
+    </span>
+  );
+}
+
+/** The command panel behind the Ask button and the "/" key. */
 export function AskPanel({ action }: { action?: ReactNode }) {
-  const { motionOn } = useRun();
   const titleId = useId();
   const [selected, setSelected] = useState<number | null>(null);
   const entry = selected === null ? null : questions[selected];
@@ -59,11 +76,7 @@ export function AskPanel({ action }: { action?: ReactNode }) {
               <span className="text-accent">→ answer</span>
             </p>
             <p className="mt-1.5 max-w-[80ch]">
-              <Typed
-                parts={[{ text: answer, className: missing ? "text-partial" : "text-fg" }]}
-                state={motionOn ? "typing" : "shown"}
-                charMs={8}
-              />
+              <StreamedAnswer text={answer} className={missing ? "text-partial" : "text-fg"} />
             </p>
           </div>
         ) : (
