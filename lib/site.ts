@@ -6,6 +6,9 @@ export const CHAPTERS: Chapter[] = [
   { id: "about", label: "About me" },
   { id: "work", label: "Selected work" },
   { id: "journey", label: "Journey" },
+  { id: "how", label: "How I work" },
+  { id: "now", label: "Right now" },
+  { id: "off", label: "Off the clock" },
   { id: "contact", label: "Contact" },
 ];
 

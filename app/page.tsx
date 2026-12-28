@@ -5,8 +5,11 @@ import { AskDialog } from "@/components/ask-dialog";
 import { Contact } from "@/components/contact";
 import { DevChecklist } from "@/components/dev-checklist";
 import { Hero } from "@/components/hero";
+import { HowIWork } from "@/components/how-i-work";
 import { Journey } from "@/components/journey";
+import { OffTheClock } from "@/components/off-the-clock";
 import { ProgressMenu, ProgressStrip } from "@/components/progress-menu";
+import { RightNow } from "@/components/right-now";
 import { StoryProvider } from "@/components/story-provider";
 import { Toaster } from "@/components/toaster";
 import { TopBar } from "@/components/top-bar";
@@ -32,6 +35,9 @@ export default function Page() {
           <About hasPhoto={hasPhoto} />
           <Work />
           <Journey />
+          <HowIWork />
+          <RightNow />
+          <OffTheClock />
           <Contact />
         </main>
         <ProgressMenu />

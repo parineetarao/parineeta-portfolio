@@ -1,9 +1,17 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { about } from "@/lib/projects";
-import { Placeholder } from "./marks";
+import { Icon } from "./icons";
+import { Placeholder, Underlined } from "./marks";
 import { Beat, ChapterSection, Scene, SceneHeader } from "./scene";
 
+const ICONS: Record<string, string> = {
+  city: "pin",
+  degree: "cap",
+  role: "search",
+  coffee: "coffee",
+  people: "chat",
+};
 const SPOTS: Record<string, { tilt: number; span?: string }> = {
   city: { tilt: 1 },
   degree: { tilt: -0.8 },
@@ -44,7 +52,7 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
   return (
     <ChapterSection id="about" labelledBy="about-title">
       <SceneHeader chapter="about" caption="a bit about me" id="about-title">
-        Hi, I&apos;m Parineeta.
+        Hi, I&apos;m <Underlined at={900}>Parineeta</Underlined>.
       </SceneHeader>
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:auto-rows-[minmax(9.5rem,auto)] lg:grid-cols-4">
@@ -68,13 +76,17 @@ export function About({ hasPhoto }: { hasPhoto: boolean }) {
           <p className="text-lg leading-7 text-pretty">{about.intro}</p>
         </Tile>
         {about.tiles.map(({ id, title, more }) => (
-          <Tile key={id} {...SPOTS[id]} reveals className="justify-between gap-3 p-4 sm:p-5">
+          <Tile key={id} {...SPOTS[id]} reveals className="min-h-28 justify-between gap-3 p-4 sm:p-5">
             <h3 className="flex items-start justify-between gap-2 text-lg leading-6 font-semibold tracking-tight text-balance">
               {title}
               <span aria-hidden className="tile-hint font-mono font-normal text-lilac">
                 +
               </span>
             </h3>
+            <Icon
+              name={ICONS[id]}
+              className="tile-hint absolute bottom-4 left-4 size-9 text-lilac sm:bottom-5 sm:left-5"
+            />
             <p className="tile-more text-[0.8125rem] leading-5 text-pretty text-muted">{more}</p>
           </Tile>
         ))}
