@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #090b0c;
+  --color-card: #101316;
+  --color-line: #21262b;
+  --color-line-strong: #2e353d;
+  --color-fg: #eef1f4;
+  --color-muted: #949ea8;
+  --color-faint: #646e78;
+  --color-accent: #2dd4bf;
+  --color-ok: #4ade80;
+  --color-partial: #fbbf24;
+  --color-research: #94a3b8;
+  --color-idle: #71717a;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Sections receive focus only from script, after a stage jump. */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+@utility stage {
+  /* Clears the mobile trace strip, or the desktop top bar. */
+  scroll-margin-top: 3rem;
+  @variant lg {
+    scroll-margin-top: 3.75rem;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.125rem;
+  padding-inline: 0.8125rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    transform 100ms;
+  &:hover:not(:disabled) {
+    background: var(--color-line);
+    border-color: var(--color-faint);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-solid {
+  background: var(--color-fg);
+  border-color: var(--color-fg);
+  color: var(--color-bg);
+  &:hover:not(:disabled) {
+    background: #fff;
+    border-color: #fff;
+  }
+}
+
+@utility btn-accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+  &:hover:not(:disabled) {
+    background: #5eead4;
+    border-color: #5eead4;
+  }
+}
+
+@utility link-quiet {
+  cursor: pointer;
+  padding-block: 0.25rem;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-faint);
+  text-underline-offset: 4px;
+  transition: color 150ms;
+  &:hover {
+    color: var(--color-fg);
+  }
+}
+
+@utility cursor-block {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1.1em;
+  margin-left: 0.125rem;
+  vertical-align: text-bottom;
+  background: var(--color-accent);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@utility rise {
+  animation: rise 400ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Set before first paint in layout.tsx: saved choice, else prefers-reduced-motion. */
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/*
+ * The run hides content only when the inline script in layout.tsx has set data-motion="on".
+ * Without JavaScript, or with motion off, every stage shows its final state.
+ */
+[data-motion="on"] [data-status="pending"] [data-item],
+[data-motion="on"] [data-status="running"] [data-item] {
+  opacity: 0;
+  pointer-events: none;
+}
+[data-motion="on"] [data-status="revealing"] [data-item] {
+  animation: rise 400ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
+[data-motion="on"] [data-status="revealing"] [data-tick] {
+  animation-name: tick;
+  animation-duration: 180ms;
+}
+[data-motion="on"] .untyped {
+  opacity: 0;
+}
+[data-motion="on"] .static-only,
+html:not([data-motion="on"]) .motion-only {
+  display: none;
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+  }
+}
+
+.spinner {
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+[data-motion="off"] [data-draw] {
+  stroke-dasharray: none !important;
+}
+@media (scripting: none) {
+  [data-draw] {
+    stroke-dasharray: none !important;
+  }
+}
+@media print {
+  [data-item],
+  .untyped {
+    opacity: 1 !important;
+  }
+}
