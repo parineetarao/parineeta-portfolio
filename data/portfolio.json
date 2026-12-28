@@ -219,8 +219,8 @@
       "limits": "The T20I result is an exploratory subgroup test, not tradable alpha.",
       "links": [
         {
-          "label": "GitHub profile",
-          "url": "https://github.com/parineetarao"
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/cricket-market-analysis"
         }
       ]
     }
@@ -326,7 +326,7 @@
   ],
   "questions": [
     {
-      "question": "What are you looking for, and when can you start?",
+      "question": "What are you looking for?",
       "retrieve": "target_role",
       "sources": [],
       "answer": "An AI/ML, Data Science, or Forward Deployed Engineering internship in Mumbai (3–6 months). Final-year B.Tech student graduating May 2027."

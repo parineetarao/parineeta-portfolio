@@ -26,7 +26,7 @@ function ChapterList({ onSelect }: { onSelect?: () => void }) {
               onSelect?.();
               playChapter(i);
             }}
-            className={`relative flex h-8 items-center gap-3 text-[0.8125rem] whitespace-nowrap transition-colors ${
+            className={`relative flex h-8 items-center gap-3 text-[0.8125rem] whitespace-nowrap transition-colors xl:text-sm ${
               i === active ? "font-medium text-fg" : "text-muted hover:text-fg"
             }`}
           >
@@ -47,11 +47,11 @@ function ChapterList({ onSelect }: { onSelect?: () => void }) {
 export function ProgressMenu() {
   const { skip, replay, motionOn } = useStory();
   return (
-    <aside className="hidden w-[10.5rem] shrink-0 border-l border-line pr-6 pl-6 [--menu-bg:var(--color-bg)] lg:block">
+    <aside className="hidden w-[10.5rem] shrink-0 border-l border-line pr-6 pl-6 xl:w-60 xl:pl-10 [--menu-bg:var(--color-bg)] lg:block">
       <nav aria-label="Chapters" className="sticky top-[5.25rem] mt-6">
         <ChapterList />
         {motionOn && (
-          <div className="mt-4 flex flex-col items-start gap-1 border-t border-line pt-3 text-[0.8125rem]">
+          <div className="mt-4 flex flex-col items-start gap-1 border-t border-line pt-3 text-[0.8125rem] xl:text-sm">
             <button type="button" onClick={skip} className="link-quiet">
               Skip animation
             </button>

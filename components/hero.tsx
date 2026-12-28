@@ -73,7 +73,7 @@ export function Hero({ hasPhoto }: { hasPhoto: boolean }) {
       <Scene
         chapter="intro"
         ms={END}
-        className="grid items-center gap-x-10 gap-y-8 pt-8 pb-12 md:min-h-[calc(100svh-7rem)] md:grid-cols-[minmax(0,1fr)_300px] lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[minmax(0,1fr)_330px] lg:py-6 xl:grid-cols-[minmax(0,1fr)_420px]"
+        className="grid items-center gap-x-10 gap-y-8 pt-8 pb-12 md:min-h-[calc(100svh-7rem)] md:grid-cols-[minmax(0,1fr)_300px] lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[minmax(0,1fr)_330px] lg:py-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:pr-8"
       >
         <div>
           <Greeting />
