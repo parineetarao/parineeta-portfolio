@@ -20,7 +20,7 @@ export function Journey() {
               key={title}
               as="li"
               chapter="journey"
-              line={0.76}
+              line={0.93}
               ms={900}
               hold={680}
               className="relative pb-9 pl-8 last:pb-0 sm:pl-10 md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-6"
