@@ -113,6 +113,10 @@
         {
           "label": "Live",
           "url": "https://stratum-tau-brown.vercel.app/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/stratum"
         }
       ]
     },
@@ -138,6 +142,10 @@
         {
           "label": "Live",
           "url": "https://tariff-stress-tester.vercel.app"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parineetarao/tariff-stress-tester"
         },
         {
           "label": "API docs",

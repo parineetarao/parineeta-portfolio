@@ -32,8 +32,7 @@ export function Plan() {
               <span aria-hidden className="text-muted">
                 └{" "}
               </span>
-              If you hand Parineeta a problem:{" "}
-              <span className="text-xs text-muted">(scripted, no live LLM)</span>
+              If you hand Parineeta a problem:
             </p>
           </Beat>
           <ol className="mt-2.5 space-y-2.5">
